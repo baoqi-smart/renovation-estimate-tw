@@ -1,0 +1,6 @@
+{
+ "name":"baoqi-public-prices","main":"worker.js","compatibility_date":"2026-04-01",
+ "workers_dev":true,"preview_urls":false,"observability":{"enabled":false},
+ "kv_namespaces":[{"binding":"PRICES","id":"319cdfca24b24e15b8c8e24bd198d922"}],
+ "ratelimits":[{"name":"LOOKUP","namespace_id":"835015","simple":{"limit":60,"period":60}}]
+}

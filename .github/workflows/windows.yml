@@ -1,0 +1,43 @@
+name: Windows acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'verify/**']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify prices, formulas and scenarios
+        shell: bash
+        run: |
+          set -eo pipefail
+          node --test *test.cjs
+          node battle.cjs
+          python -B -m unittest discover -s prices
+          node bundle.cjs
+          node easy.cjs
+          git diff --exit-code -- '*.html'
+      - name: Run Edge on Windows
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.56.0
+          python verify_ui.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-edge
+          path: acceptance/
+          retention-days: 14

@@ -35,8 +35,68 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 
 @media(max-width:385px){.contract{padding:14px}.case-inputs label{font-size:12px}.overview strong{font-size:14px}.sections button{font-size:14px}.cost-item label{font-size:12px}}
 @media print{.page[hidden]{display:block!important}.ledger .lg-entry,.ledger .lg-actions,.progress-track{display:none!important}.ledger .lg-list{max-height:none!important;overflow:visible!important}.card.page,#costs .card{break-inside:auto}.cost-item,.lg-row{break-inside:avoid}.sections{display:none}}
 
-main{max-width:940px} .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.card{margin:16px 0;padding:20px}#verdict{background:var(--deep);color:white;border-radius:16px;padding:22px}#target{font-size:clamp(22px,4vw,32px);color:var(--light)}header{max-width:940px}a{color:inherit}textarea{min-height:130px}#detail{white-space:pre-line}h2{margin-bottom:10px}summary{cursor:pointer}label{display:block}input{width:100%}footer{max-width:940px;padding-bottom:24px}</style>
-<header><a href="index.html">← 工程透視</a><button id="demo">載入範例</button><button id="clear">清空</button></header>
+main{max-width:940px} .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.card{margin:16px 0;padding:20px}#verdict{background:var(--deep);color:white;border-radius:16px;padding:22px}#target{font-size:clamp(22px,4vw,32px);color:var(--light)}header{max-width:940px}a{color:inherit}textarea{min-height:130px}#detail{white-space:pre-line}h2{margin-bottom:10px}summary{cursor:pointer}label{display:block}input{width:100%}footer{max-width:940px;padding-bottom:24px}</style><!--baoqi-reader:start--><style data-baoqi-reader>
+@media screen {
+  body header {flex-wrap:wrap;gap:10px;height:auto;padding-block:12px}
+  header>nav {flex-wrap:wrap}
+  header>a[href="./index.html"]:not(.brand),header>nav>a[href="./index.html"],header+div>a[href="index.html"]:first-child{display:none}
+  #readerTools {display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-left:auto;color:var(--deep,var(--ink,var(--blue,#1d3449)))}
+  #readerTools a,#readerTools button {display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #9dafa9;background:white;color:inherit;border-radius:12px;gap:6px;font:650 1.08rem/1.4 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;text-decoration:none;padding:8px 13px}
+  #readerTools a:hover,#readerTools button:hover{border-color:currentColor}
+  #readerTools button[aria-pressed=true]{background:var(--deep,var(--ink,var(--blue,#1d3449)));color:white}
+  #readerTools button[aria-pressed=true]::before{content:"✓"}
+  #readerTools svg{flex-shrink:0}
+  body :is(a,summary,button,select,input,textarea):focus-visible{outline:3px solid #16455b;outline-offset:3px;box-shadow:0 0 0 3px white}
+  html.big-type{font-size:125%}
+  html.big-type body {font-size:1rem;line-height:1.65;overflow-wrap:anywhere}
+  html.big-type body :is(p,span,a,small,label,legend,li,dt,dd,th,td,summary,footer,.badge,.hint,.pill,.error,.muted,.check,.box,.sub,.note,.warn,.intro p,.sample,.label,.msg,.tag,.help,.meta,.status,.row,.line,.caption,.unit,.info,.desc,.soft,.switchTop,.kicker,.terms,.action,.tips,.tip,.fine) {font-size:1rem!important;line-height:1.6}
+  html.big-type body h1{font-size:1.65rem;line-height:1.35}
+  html.big-type body :is(h2,h3){font-size:1.2rem;line-height:1.4}
+  html.big-type body .brand{font-size:1.12rem!important}
+  html.big-type body :is(input:not([type=checkbox]):not([type=radio]),textarea,button,select) {font-size:1rem!important;line-height:1.5;min-width:0;max-width:100%;min-height:50px}
+  html.big-type body :is(button,nav a,summary){white-space:normal;overflow-wrap:anywhere;min-height:48px}
+  html.big-type body :is(input[type=checkbox],input[type=radio]){width:24px;height:24px;flex-shrink:0}
+  html.big-type body :is(.pair,.row,.fields,.fields label,.field,.check,.controls,.actions,.panel,.tile,article,section,fieldset,nav,.layout>*,.grid>*){min-width:0}
+  html.big-type body :is(.row,.tabs,.actions,.buttons,nav){flex-wrap:wrap}
+  html.big-type body :is(.check,label:has(input[type=checkbox])) {min-height:46px}
+  html.big-type body :is(aside,.sticky,.result){position:static}
+}
+@media screen and (max-width:650px){
+  body header{gap:8px}
+  #readerTools{gap:7px}
+  #readerTools a,#readerTools button{padding-inline:9px;font-size:1rem}
+  header>nav {order:2;flex:1 1 100%;justify-content:flex-end}
+  html.big-type body :is(.fields,.pair,.grid,.triple,.stats,.split,.criteria,.controls,.editOffer,.cols,.inputs,.plan,.review,.actions-grid,.two,.numbers,.twoCol,.facts,.stats-row,.form-grid,.cost-fields,.item-grid,.formGrid,.formRow,.inputGrid,#places,#otherShops .controls,#otherShops .editOffer){grid-template-columns:minmax(0,1fr)!important}
+  html.big-type body :is(.fields,.pair,.grid,.triple,.stats,.split,.criteria,.controls,.editOffer,.plan)>*{grid-column:auto!important}
+  html.big-type body :is(.tabs,nav) button{flex:1 1 7em}
+}
+@media screen and (max-width:395px){
+  #readerTools svg{display:none}
+  html.big-type #readerTools{margin-left:0}
+}
+@media print{#readerTools{display:none!important}}
+</style><!--baoqi-reader:end-->
+<header><a href="index.html">← 工程透視</a><button id="demo">載入範例</button><button id="clear">清空</button><!--baoqi-reader:start--><div role="group" aria-label="導覽與閱讀" id="readerTools">
+<a href="./index.html"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>回首頁</a>
+<button id="largeType" type="button" aria-label="大字模式" aria-pressed="false">大字</button>
+</div><script data-baoqi-reader>
+(() => {
+  const key = 'baoqi:largeType', root = document.documentElement, button = document.getElementById('largeType');
+  function set(value) {
+    root.classList.toggle('big-type',value);
+    button.setAttribute('aria-pressed',String(value));
+  }
+  function restore(){try {set(localStorage.getItem(key)==='1')} catch { /* Session-only mode */ }}
+  restore();
+  button.addEventListener('click',() => {
+    const value=!root.classList.contains('big-type');
+    set(value);
+    try {localStorage.setItem(key,value?'1':'0')} catch { /* Session-only mode */ }
+  });
+  window.addEventListener('storage',e=>{if(e.key===key)set(e.newValue==='1')});
+  window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
+})();
+</script><!--baoqi-reader:end--></header>
 <main><div class="intro"><h1>低價接案，最後付多少？</h1><p>先扣掉能沿用的數量。主項、進場費和綁定工項全部拆開。</p><b class="sample" id="sample">虛構情境試算</b></div>
 <section id="verdict" aria-live="polite"><h2 id="target"></h2><p id="detail"></p></section>
 <section class="card"><h2>1　先鎖定原本需求</h2><div class="plan" id="list"></div><p class="hint">整數單位逐項算。只在可獨立發包、有完整保固時比較拆單。</p></section>

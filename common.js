@@ -59,5 +59,5 @@ function boot(){
   }catch(err){notify('無法匯入，'+err.message)}finally{e.target.value=''}};
   const draft=readLocal('draft',null);
   try{if(!draft)throw Error();validateDraft(draft.data);reset(draft.data,!!draft.isDemo)}catch{reset(sample(),true)}
-  if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  if((location.protocol==='https:'||location.hostname==='127.0.0.1'||location.hostname==='localhost')&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1d3449"><meta name="description" content="核對材料、人工和變更，掌握每一筆待付款。">
-<title>工程透視｜工程預算與請款</title>
+<meta name="theme-color" content="#1d3449"><meta name="description" content="免費查詢公開工料價格，核對裝潢預算、報價和追加費用。">
+<title>工程透視｜查裝潢價格</title>
 <script>if(location.protocol==='https:'){for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','apple-touch-icon.png'],['icon','icon-192.png']]){const el=document.createElement('link');el.rel=rel;el.href=href;document.head.append(el)}}</script>
 <style>*{box-sizing:border-box}html{font-size:16px;-webkit-text-size-adjust:100%}body{margin:0;font:15px/1.55 system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}header,main,footer{max-width:1130px;margin:auto;padding:0 26px}
 header,nav,.row,.line,.brand,.actions{display:flex;align-items:center;gap:10px}.row,header,.line{justify-content:space-between}.actions,.row{flex-wrap:wrap}
@@ -20,6 +20,167 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 
 
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.quick a,.quick button{background:white;border:1px solid var(--edge);border-radius:10px;min-height:42px;display:inline-flex;align-items:center;padding:8px 13px;color:var(--deep);font-size:14px;font-weight:650;text-decoration:none}.quick a:first-child,.quick button{background:var(--deep);color:white}.quick a:hover,.quick button:hover{box-shadow:0 0 0 2px var(--accent)}#howInstall{max-width:min(420px,90vw)}#howInstall p{margin:15px 0;line-height:1.8}
 @media(max-width:550px){.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.quick a,.quick button{padding:6px 2px;justify-content:center;text-align:center;font-size:13px}}
+
+/* The main action and the public-price links also work without JavaScript. */
+html{font-size:100%}
+html.big-type{font-size:125%}
+.shop{--paper-shadow:#e3eddb;--sketch:#345449;--panel:#e8f2e8;--muted-ink:#38584a}
+.renovation{--paper-shadow:#e1ebed;--sketch:#344e60;--panel:#e6eef4;--muted-ink:#3f5566}
+body{font-size:1.125rem;line-height:1.6;overflow-wrap:anywhere}
+header{height:auto;min-height:84px;gap:12px;padding-block:14px}
+.brand{color:var(--deep);font-size:1.45rem;line-height:1.25;text-decoration:none;letter-spacing:.03em;white-space:nowrap}
+.utility{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.utility button,.mode-bar button{font-size:1.08rem;min-height:50px;padding:8px 16px;gap:7px;border-radius:14px;border-color:#96aca5;color:var(--deep)}
+.utility button[aria-pressed=true],.mode-bar button.active{background:var(--deep);color:white;border-color:var(--deep)}
+.utility button[aria-pressed=true]::before{content:"✓";line-height:1}
+.utility svg,.mode-bar svg,.price-field svg,.examples svg{flex-shrink:0}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#home{background:#fffdf6;border:1px solid var(--edge);border-radius:24px;margin-top:28px;padding:clamp(24px,3.2vw,42px) 38% clamp(24px,3.2vw,42px) clamp(24px,3.2vw,42px);position:relative;box-shadow:0 4px 15px #222d2006}
+.scene{display:block;width:35%;height:auto;position:absolute;right:2%;top:50%;transform:translateY(-50%)}
+#homeTitle{font:750 clamp(2rem,4vw,3rem)/1.25 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;letter-spacing:.035em;color:var(--deep)}
+.search-intro p{font-size:1.25rem;margin:10px 0 0;line-height:1.5;color:var(--muted-ink)}
+#priceForm{display:flex;gap:10px;align-items:stretch;margin-top:24px}
+.price-field{display:flex;align-items:center;gap:10px;min-width:0;flex:1;border:2px solid var(--muted-ink);border-radius:15px;background:#fff;color:var(--muted-ink);padding:0 12px 0 18px}
+.price-field svg{width:27px;height:27px}
+#priceSearch{font-size:1.28rem;min-height:62px;background:transparent;padding:8px 0;border:none;margin:0;line-height:1.25;outline:none}
+#priceSearch::placeholder{color:#5c6c69;opacity:1}
+#lookup,#quickPrices{display:flex;align-items:center;justify-content:center;min-height:52px;gap:.5em;border-radius:14px;font-size:1.25rem;font-weight:750;line-height:1.45;letter-spacing:.02em;padding:.5em 1em;text-decoration:none}
+#lookup{background:var(--deep);color:#fff;min-width:5.8em;border-color:var(--deep)}
+#quickPrices{background:var(--panel);color:var(--deep);padding-inline:16px;border:1px solid var(--edge)}
+#lookup:hover{background:var(--muted-ink)}
+#quickPrices:hover{border-color:var(--deep)}
+.examples,.search-examples{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.examples{margin-top:14px}
+.search-examples a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:7px .75em;border:1px solid var(--edge);border-radius:14px;color:var(--deep);background:white;font-weight:650;font-size:1.075rem;text-decoration:none}
+.search-examples a:hover{background:var(--panel)}
+.mode-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 14px}
+.mode-bar h2{font-size:1.45rem;line-height:1.45;letter-spacing:.02em}
+#savedTab{margin-left:auto}
+#count{background:var(--panel);min-width:1.6em;padding:0 .25em;border-radius:1em;line-height:1.6;color:var(--deep);font-size:1rem;font-weight:750}
+.choices{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.choice{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;text-decoration:none;background:white;border:1px solid var(--edge);border-radius:19px;padding:22px;color:var(--deep);box-shadow:0 3px 10px #10281806}
+.choice svg{display:block;flex:none;width:3.05rem;height:3.05rem;color:var(--sketch);margin-bottom:10px}
+.choice strong{font-weight:750;font-size:1.33rem;line-height:1.45}
+.choice span{color:var(--sub);font-size:1.075rem;line-height:1.5}
+.choice:hover,.choice:active{background:#fffdf6;border-color:var(--muted-ink)}
+.all-tools{margin:16px 0 20px;border:1px solid var(--edge);border-radius:16px;background:white}
+.all-tools summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;min-height:60px;list-style:none;font-size:1.17rem}
+.all-tools summary::-webkit-details-marker{display:none}
+.all-tools summary::after{content:"";display:block;flex:none;width:.6em;height:.6em;border:solid currentColor;border-width:0 2.5px 2.5px 0;margin-right:5px;transform:translateY(-20%) rotate(45deg)}
+.all-tools[open] summary::after{transform:translateY(20%) rotate(225deg)}
+.all-tools .quick{padding:0 14px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10em,100%),1fr));gap:10px;margin:0}
+.all-tools .quick a{color:var(--deep);background:var(--bg);font-size:1.1rem;min-height:52px;line-height:1.45;text-align:center;justify-content:center}
+h1[tabindex]:focus{outline:0}
+#homeTitle:focus-visible,.price-field:focus-within,body :is(a,button,.btn,input,select,textarea,summary):focus-visible{outline:3px solid var(--deep);outline-offset:3px;box-shadow:0 0 0 3px white}
+footer{margin-top:30px;font-size:1rem}
+footer .row{gap:5px 14px}
+footer a{min-height:46px;display:inline-flex;align-items:center}
+footer p{max-width:56em}
+#howInstall{max-width:min(30rem,92vw)}
+#howInstall .actions{gap:12px;margin-top:20px}
+#howInstall .actions button{flex:1 1 9em}
+@media screen{
+  body :is(#workspace,#previous,dialog) :is(label,.muted,small,.hint,.hero p,.intro p,.sample,.check,.kicker,.case-inputs label,.overview,.contract-stats .row),body #location{font-size:1.04rem}
+  body :is(#workspace,#previous,dialog) :is(button,.btn,summary,input:not([type=checkbox]),select,textarea){min-height:48px;font-size:1.08rem}
+  body :is(#workspace,#previous,dialog) :is(h2,h3){font-size:1.25rem}
+  body :is(#workspace,#previous,dialog) input[type=checkbox]{width:23px;height:23px}
+  body #workspace .check{min-height:44px}
+  body #workspace .tabrow button{padding:9px 5px}
+  body #workspace .tabrow,body #workspace .sections{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  body #workspace .overview strong{font-size:1.13rem;overflow-wrap:anywhere}
+  body #workspace .case-inputs input::placeholder{font-size:1rem}
+  body #workspace .intro h1,body #previous h1{font-size:clamp(1.6rem,3vw,2.15rem)}
+  body #workspace .hero .big{font-size:clamp(1.6rem,3vw,2.2rem)}
+  body #workspace .actions button,body #previous .actions button{flex:1 1 auto}
+  body #workspace .intro .actions button{padding:8px 10px}
+  body #workspace .grid,body #workspace .fields,body #workspace .pair,body #workspace .cost-item{grid-auto-rows:auto}
+  body #workspace .fields>*,body #workspace .pack,body #workspace button,body #previous button{min-width:0}
+  .big-type body #workspace .grid{grid-template-columns:minmax(0,1fr)}
+  .big-type body #workspace .result{position:static}
+}
+@media(max-width:920px){
+  #home{padding-right:35%}
+  .scene{width:32%}
+  .examples{gap:10px}
+  .choice{padding:18px}
+}
+@media(max-width:820px){
+  #home{padding:24px;margin-top:20px}
+  .search-intro{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .scene{position:static;transform:none;width:29%;max-width:175px;flex-shrink:0}
+  #priceForm{margin-top:14px}
+  .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .choice{display:grid;grid-template-columns:auto 1fr;gap:2px 15px;padding:18px}
+  .choice svg{grid-row:1/3;align-self:center;margin:0}
+  .choice strong,.choice span{grid-column:2}
+}
+@media(max-width:620px){
+  header{min-height:72px;padding-block:12px}
+  .brand{font-size:1.25rem;gap:7px}
+  .utility,.mode-bar{gap:7px}
+  .utility button,.mode-bar button{font-size:1.02rem;padding:7px 10px;gap:5px;min-height:48px}
+  #home{padding:18px;margin-top:16px;border-radius:19px}
+  #homeTitle{font-size:1.9rem}
+  .search-intro p{font-size:1.08rem;margin-top:6px}
+  .scene{width:34%}
+  .price-field{padding:0 8px 0 11px;gap:6px}
+  .price-field svg{width:22px;height:22px}
+  #priceSearch{min-height:54px;font-size:1.125rem}
+  #lookup{font-size:1.17rem;min-width:4em;padding:8px 14px}
+  .examples{display:grid;gap:10px}
+  #quickPrices{font-size:1.15rem;width:100%}
+  .search-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .search-examples a{font-size:1rem;min-height:48px;padding:6px 3px}
+  .mode-bar{margin:16px 0 12px}
+  .mode-bar h2{font-size:1.25rem}
+  .choice{display:flex;align-items:center;text-align:center;padding:15px 7px;gap:3px}
+  .choice svg{height:2.7rem;width:2.7rem;margin-bottom:4px}
+  .choice strong{font-size:1.18rem}
+  .choice span{font-size:1rem}
+  .choices{gap:10px}
+  .all-tools{margin-top:12px}
+  .all-tools summary{font-size:1.1rem;min-height:54px}
+  .all-tools .quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 10px 10px}
+  .all-tools .quick a{font-size:1.03rem}
+  footer{margin-top:22px}
+  body #workspace .contract .overview{grid-template-columns:1fr}
+  body #workspace .contract .overview div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  body #workspace .line{flex-wrap:wrap}
+  body #workspace .tabrow button,body #workspace .sections button{font-size:1rem;padding:8px 2px}
+  body #workspace .tabrow,body #workspace .sections{gap:4px}
+  .big-type body #workspace :is(.pair,.fields,.case-inputs){grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:420px){
+  .brand{font-size:1.18rem;gap:5px}
+  #home{padding:15px}
+  #homeTitle{font-size:1.75rem}
+  .search-intro p{font-size:1.025rem}
+  .utility button{padding:7px 9px}
+  #homeTab svg,.price-field svg{display:none}
+  #priceSearch{font-size:1.125rem}
+  .big-type .mode-bar button{padding-inline:8px}
+  .big-type #savedTab svg,.big-type .utility svg{display:none}
+  .big-type .scene{width:28%}
+}
+@media(max-width:370px){
+  .utility svg,.mode-bar button svg,.big-type .scene{display:none}
+  .search-intro{gap:6px}
+  .scene{width:30%}
+  #home{padding-inline:12px}
+  .utility button,.mode-bar button{padding-inline:8px}
+  body #workspace :is(.pair,.fields,.case-inputs){grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:330px){
+  header{flex-wrap:wrap;gap:8px}
+  .big-type .utility{flex:1 1 100%;justify-content:flex-start}
+  .big-type .utility button{flex:1}
+  .big-type .mode-bar{gap:5px}
+  .big-type .mode-bar button{padding-inline:6px}
+  .big-type .search-examples{display:flex}
+  .big-type .search-examples a{flex:1 1 auto;padding-inline:7px}
+  .big-type .choices,.big-type .all-tools .quick{grid-template-columns:1fr}
+}
+@media print{header{min-height:0}.brand{text-decoration:none}.all-tools{display:none}.choice{break-inside:avoid}.scene{display:none}#home{padding:12px}.choices{grid-template-columns:1fr 1fr}}
 :root{--bg:#f5f5f2;--ink:#1d3449;--deep:#1d3449;--accent:#ad541f;--light:#ffc48f;--edge:#d4dce0;--tint:#f9eee5;--sub:#516577;--second:#637e8f}
 .mark:before{width:20px;height:17px;left:7px;top:9px;clip-path:polygon(0 47%,50% 0,100% 47%,100% 100%,65% 100%,65% 62%,35% 62%,35% 100%,0 100%)}
 .mark:after{width:7px;height:3px;left:14px;bottom:4px}
@@ -44,23 +205,78 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 
 @media(max-width:385px){.contract{padding:14px}.case-inputs label{font-size:12px}.overview strong{font-size:14px}.sections button{font-size:14px}.cost-item label{font-size:12px}}
 @media print{.page[hidden]{display:block!important}.ledger .lg-entry,.ledger .lg-actions,.progress-track{display:none!important}.ledger .lg-list{max-height:none!important;overflow:visible!important}.card.page,#costs .card{break-inside:auto}.cost-item,.lg-row{break-inside:avoid}.sections{display:none}}
 </style></head>
-<body>
-<header><div class="brand"><span class="mark" aria-hidden="true"></span>工程透視</div>
-<nav><button id="workTab" class="active">工作台</button><button id="savedTab">案件紀錄 <span style="margin-left:4px" id="count">0</span></button></nav></header>
-<main>
-<div id="workspace">
-<div class="intro row"><div><h1>工程預算與請款</h1><p>核對材料、人工和變更，掌握每一筆待付款。</p></div>
-<div class="actions noprint"><button id="blank">＋ 新案件</button><button id="example" class="clean">載入範例</button><button id="help" class="clean">使用說明</button></div></div>
-<div class="quick noprint" aria-label="實用工具"><a href="basket.html">拆開套餐</a><a href="playbook.html">簽約前拆解</a><a href="switch.html">換家廠商</a><a href="switch.html#scenario">追加翻盤</a><a href="auction.html">邀請競標</a><a href="market.html">歷史成交</a><a href="origin.html">產地與附約</a><a href="quantities.html">驗量與鎖價</a><a href="review.html">報價異常</a><button id="setupApp">免費安裝</button></div>
- <dialog id="howInstall"><h2>隨時打開比價</h2><p id="installTip"></p><div class="actions"><button class="primary" id="goInstall" hidden>安裝到裝置</button><button id="keepBrowsing">直接免費用</button></div></dialog>
+<body class="renovation">
+<header>
+  <a class="brand" href="#home" aria-label="工程透視首頁"><span class="mark" aria-hidden="true"></span>工程透視</a>
+  <div class="utility noprint">
+    <button id="largeType" type="button" aria-pressed="false" aria-label="大字模式"><span aria-hidden="true">大字</span></button>
+    <button id="setupApp" type="button" aria-label="免費安裝"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>安裝</button>
+  </div>
+</header>
+<dialog id="howInstall" aria-labelledby="installTitle"><h2 id="installTitle">加入主畫面，隨時查價</h2><p id="installTip"></p><div class="actions"><button class="primary" id="goInstall" hidden>安裝到裝置</button><button id="keepBrowsing">直接免費用</button></div></dialog>
  <script>(()=>{let prompt;const el=id=>document.getElementById(id),dialog=el('howInstall');
  const tell=()=>{el('installTip').textContent=matchMedia('(display-mode: standalone)').matches?'你正在使用已安裝的版本。':location.protocol!=='https:'?'離線包可直接使用。請從官網開啟線上版安裝。':/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'在 Safari 點「分享」再選「加入主畫面」。若在其他 App 內，請先用 Safari 開啟。':prompt?'按下安裝，加入手機主畫面或電腦。':'用 Chrome 或 Edge 開啟，從選單選「安裝應用程式」或「加入主畫面」。沒有選項時也可以直接使用。';el('goInstall').hidden=!prompt};
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;tell()});
  el('goInstall').onclick=async()=>{if(prompt){await prompt.prompt();prompt=null;tell();dialog.close()}};
- el('setupApp').onclick=()=>{tell();dialog.showModal()};el('keepBrowsing').onclick=()=>dialog.close();
- if(location.hash==='#install'){el('setupApp').click();history.replaceState(null,'',location.pathname)}
+ el('setupApp').onclick=()=>{tell();if(!dialog.open)dialog.showModal()};el('keepBrowsing').onclick=()=>dialog.close();
+ if(location.hash==='#install'){el('setupApp').click();try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
  })()</script>
- <div class="row tools"><span class="sample" id="demoTag">虛構範例・非市場行情</span><span id="location" class="muted">草稿自動存在此瀏覽器</span></div>
+<main>
+<section id="home" aria-labelledby="homeTitle">
+  <div class="search-intro">
+    <div><h1 id="homeTitle" tabindex="-1">查裝潢價格</h1><p>一次看多家的工資和材料費。</p></div>
+    <svg class="scene" aria-hidden="true" focusable="false" width="340" height="228" viewBox="0 0 340 228" fill="none"><ellipse cx="183" cy="214" rx="150" ry="12" fill="#d2b687" opacity=".17"/>
+    <path d="M60 206V115C60 62 104 22 163 22s129 20 129 102v82Z" fill="var(--paper-shadow)"/>
+    <circle cx="273" cy="59" r="32" fill="#f7d39b"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" stroke="var(--sketch)">
+    <path d="M16 208h309M34 215h92m16 0h21m92 0h57"/>
+    <path d="M281 27v-9m9 12 5-8m1 15 9-4M65 54c5-5 10-4 14 0 4-8 12-11 19-8M30 91c4-4 9-4 13-1 3-5 8-6 11-6"/><path d="M93 106 165 45l74 61v101H93Z" fill="#ffefd9"/><path d="M239 106h33v101h-33Z" fill="#dcac77"/>
+    <path d="M167 40h35l77 63-35 2Z" fill="#e99f67"/><path d="m76 104 90-74 91 74-8 9-83-68-82 68Z" fill="#d07d54"/>
+    <path d="M167 30h32l90 74-6 9h-34l8-9h32M232 64V36h20v44" fill="#e9aa71"/>
+    <path d="M227 36h29V27h-29Z" fill="#fff4e2"/><path d="m220 51 28 23m6 7 12 10"/>
+    <rect x="143" y="126" width="44" height="81" rx="2" fill="#7394a3"/><path d="M152 134h26v23h-26Z" fill="#dcebf0"/>
+    <path d="M108 126h25v40h-25zm89 0h26v40h-26Z" fill="#c2dde1"/>
+    <path d="M108 146h25m64 0h26m-102-20v40m89-40v40m-107 4h34m56 0h35m-77-25h25"/>
+    <path d="M151 170h3M93 114h145M93 184h50m-50 8h50m-10 16v-7h64v7"/>
+    <circle cx="165" cy="87" r="14" fill="#c2dde1"/><path d="M151 87h28m-14-14v28"/>
+    <path d="M267 205h7l-25-117h-7Z" fill="#cd9868"/>
+    <path d="M195 205h9l34-116h-9Zm26 0h9l34-116h-9Z" fill="#f3c895"/>
+    <path d="M230 100h22m-27 19h22m-28 19h22m-28 19h22m-28 19h22m-26 19h22"/>
+    <path d="M245 208v-32h42v32Z" fill="white"/><path d="M246 190q19 18 41 0" fill="#ffeac9"/>
+    <ellipse cx="266" cy="176" rx="21" ry="5" fill="#a5c5d3"/>
+    <path d="m272 176 15-31-7-4 10-20 15 8-10 20-4-2-13 29Z" fill="#f6c891"/>
+    <path d="m290 121 15 8-7 14-15-8Z" fill="#6e9ca8"/><path d="m286 127 15 8"/><path d="M65 186q3-24-10-57m12 43 12-25m-15 33-19-23"/>
+    <path d="M64 152q2-27-17-32 1 25 17 32Zm4 19q23-9 19-34-20 8-19 34Zm-8 8q-23-1-28-28 24 6 28 28Z" fill="#86ac85"/>
+    <path d="M44 181h41l-5 27H49Z" fill="#df9771"/><rect x="41" y="177" width="46" height="8" rx="2" fill="#f3bd8f"/>
+    <path d="M51 192h7m-4 6h6"/></g></svg>
+  </div>
+  <form id="priceForm" role="search" action="live.html" method="get">
+    <label for="priceSearch" class="price-field"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span class="visually-hidden">輸入工項或材料</span><input type="search" name="q" maxlength="100" id="priceSearch" placeholder="輸入工項或材料" autocomplete="off" enterkeyhint="search"></label>
+    <button type="submit" id="lookup">查價</button>
+  </form>
+  <div class="examples">
+    <a href="live.html" id="quickPrices">一鍵查公開價 <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <div class="search-examples" role="group" aria-label="點選範例直接查價"><a href="live.html?q=油漆">油漆</a><a href="live.html?q=地板">地板</a><a href="live.html?q=水電">水電</a></div>
+  </div>
+</section>
+<div class="mode-bar noprint">
+  <h2 id="commonTitle">常用工具</h2>
+  <button id="homeTab" hidden><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>首頁</button>
+  <button id="workTab" hidden>試算</button>
+  <button id="savedTab"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v5h5M3 10a9 9 0 1 1 .6 6M12 7v5l3 2"/></svg>我的紀錄<span id="count">0</span></button>
+</div>
+<div id="homeTools" class="choices" aria-labelledby="commonTitle">
+<a class="choice" id="advanced" href="#calculator"><svg aria-hidden="true" focusable="false" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="34" height="40" rx="5" fill="#fff7e4"/><rect x="13" y="10" width="22" height="9" rx="1" fill="white"/><path d="M13 27h7m-3.5-3.5v7M28 27h7m-21 7 5 5m-5 0 5-5m9 1h7m-7 4h7"/></svg><strong>核對報價</strong><span>算預算、記付款</span></a>
+<a class="choice" href="quantities.html"><svg aria-hidden="true" focusable="false" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 30 26-26 13 13-26 26Z" fill="#ffdfa0"/><path d="m11 24 4 4m3-11 6 6m1-13 4 4"/><path d="M7 40c0-6 5-11 11-11s11 5 11 11v3H7Z" fill="white"/><circle cx="18" cy="38" r="4"/><path d="M29 41h14v-5"/></svg><strong>檢查數量</strong><span>找出多算的錢</span></a>
+<a class="choice" href="switch.html"><svg aria-hidden="true" focusable="false" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="white" d="m7 27-4 14 13-3 16 4 13-3-4-14-10 3-15-4Z"/><path d="m17 25-1 13m15-10 1 14"/><path fill="#ffdfa0" d="M36 15c0 8-9 16-12 19-3-3-12-11-12-19a12 12 0 0 1 24 0Z"/><circle cx="24" cy="15" r="4.5" fill="white"/></svg><strong>找裝修公司</strong><span>看地址、電話</span></a>
+<a class="choice" href="auction.html"><svg aria-hidden="true" focusable="false" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10H7a2 2 0 0 0-2 2v27q0 2 2 2h21q2 0 2-2v-3" fill="white"/><rect x="12" y="6" width="28" height="29" rx="3" fill="#fff6df"/><path d="M18 13h15M18 19h8M18 25h6"/><circle cx="34" cy="30" r="8" fill="white"/><path d="m30 30 3 3 5-6m1 9 5 6"/></svg><strong>請廠商報價</strong><span>私下邀請多家</span></a>
+</div>
+<details class="all-tools noprint" id="allTools"><summary>更多工具</summary>
+<div class="quick noprint" aria-label="實用工具"><a href="basket.html">拆開套餐</a><a href="playbook.html">簽約前拆解</a><a href="switch.html">換家廠商</a><a href="switch.html#scenario">追加翻盤</a><a href="auction.html">邀請競標</a><a href="market.html">歷史成交</a><a href="origin.html">產地與附約</a><a href="quantities.html">驗量與鎖價</a><a href="review.html">報價異常</a></div>
+</details>
+<div id="workspace" hidden>
+<div class="intro row"><div><h1 tabindex="-1">工程預算與請款</h1><p>核對材料、人工和變更，掌握每一筆待付款。</p></div>
+<div class="actions noprint"><button id="blank">＋ 新案件</button><button id="example" class="clean">載入範例</button><button id="help" class="clean">使用說明</button></div></div>
+<div class="row tools"><span class="sample" id="demoTag">範例金額，非實際報價</span><span id="location" class="muted">草稿自動存在此瀏覽器</span></div>
 <div id="editor">
   <section class="hero contract">
     <div class="case-inputs">
@@ -111,11 +327,11 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 
 
 <div class="actions noprint"><button id="save" class="primary">存入紀錄</button><button id="print">列印 / 存 PDF</button><button id="export">匯出試算</button></div>
 </div>
-<section id="previous" hidden><div class="intro row"><h1>案件紀錄</h1><div class="actions"><button id="backup">備份到檔案</button><button onclick="document.getElementById('restore').click()">匯入 JSON</button><input hidden id="restore" type="file" accept=".json,application/json"></div></div>
+<section id="previous" hidden><div class="intro row"><h1 tabindex="-1">案件紀錄</h1><div class="actions"><button id="backup">備份到檔案</button><button onclick="document.getElementById('restore').click()">匯入 JSON</button><input hidden id="restore" type="file" accept=".json,application/json"></div></div>
 <div class="card"><label>搜尋紀錄<input id="filter" type="search" placeholder="案名或報價金額"></label><div id="history-list"></div></div>
 <p class="hint">只保存在目前瀏覽器。若要換機或清除瀏覽器資料，請先備份。備份含完整紀錄及當前草稿，請自行妥善保存。</p></section>
 </main>
-<footer><div class="row"><span>寶淇智慧科技　·　工程透視 v0.2.0</span><a href="https://github.com/baoqi-smart/renovation-estimate-tw" target="_blank" rel="noopener noreferrer">原始碼與貢獻指南 ↗</a></div>
+<footer><div class="row"><span>寶淇智慧科技　·　工程透視 v0.3.0</span><a href="https://github.com/baoqi-smart/renovation-estimate-tw" target="_blank" rel="noopener noreferrer">原始碼與貢獻指南 ↗</a></div>
 <p>AGPL-3.0-only　·　本機試算。建立或參與線上競標才會傳送該案資料。手機可從瀏覽器選單加入主畫面。</p></footer>
 <dialog id="guide"><h2>工程透視怎麼用？</h2><p>1. 輸入原約金額和工料明細。每列填估算成本上下限，整筆費用的數量填 1。成本應與報價採相同稅基、範圍與時期。</p><p>2. 工程帳本可以記付款和變更。待議項目確認後編輯原紀錄，避免重複計算。核定變更後須同步補齊成本。</p><p>3. 空白詢價單僅保留工項描述及數量。寄給廠商前請確認描述中沒有姓名、地址或舊價。工法、材料和排除項目要逐列確認。</p><p>4. 存入紀錄即保留一份版本，可於「案件紀錄」中帶回或下載備份。</p><form method="dialog"><button class="primary wide">關閉</button></form></dialog>
 <div role="status" id="notice" hidden></div>
@@ -716,7 +932,7 @@ function boot(){
   }catch(err){notify('無法匯入，'+err.message)}finally{e.target.value=''}};
   const draft=readLocal('draft',null);
   try{if(!draft)throw Error();validateDraft(draft.data);reset(draft.data,!!draft.isDemo)}catch{reset(sample(),true)}
-  if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  if((location.protocol==='https:'||location.hostname==='127.0.0.1'||location.hostname==='localhost')&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
 
 ;
@@ -910,5 +1126,78 @@ $('export').onclick=()=>{
   saveFile('工程透視-案件.json',JSON.stringify(data,null,2),'application/json')
 };
 boot();
+
+;
+// SPDX-License-Identifier: AGPL-3.0-only
+// A single history-aware landing screen without resetting the calculator's saved draft.
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const setting = 'baoqi:largeType';
+  const root = document.documentElement;
+  function typeMode(enabled) {
+    root.classList.toggle('big-type', enabled);
+    el('largeType').setAttribute('aria-pressed', String(enabled));
+  }
+  try { typeMode(localStorage.getItem(setting) === '1'); } catch { typeMode(false); }
+  el('largeType').onclick = () => {
+    const enabled = !root.classList.contains('big-type');
+    typeMode(enabled);
+    try { localStorage.setItem(setting, enabled ? '1' : '0'); } catch { /* Session-only mode */ }
+    notify(enabled ? '字已放大，再按一次恢復原來大小。' : '已恢復原來的字體大小。');
+  };
+  window.addEventListener('storage', e => {
+    if (e.key === setting) typeMode(e.newValue === '1');
+  });
+
+  el('priceForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const term = el('priceSearch').value.trim();
+    // Fragments remain in the browser, keeping entered search terms out of server access logs.
+    location.assign(term ? 'live.html#q=' + encodeURIComponent(term) : 'live.html');
+  });
+
+  function route(focus) {
+    const calculator = location.hash === '#calculator';
+    const records = location.hash === '#records';
+    const home = !calculator && !records;
+    for (const id of ['home','commonTitle','homeTools']) el(id).hidden = !home;
+    for (const id of ['homeTab','workTab']) el(id).hidden = home;
+    el('allTools').hidden = records;
+    el('allTools').open = false;
+    el('workTab').setAttribute('aria-pressed', String(calculator));
+    el('savedTab').setAttribute('aria-pressed', String(records));
+    if (home) {
+      el('workspace').hidden = true;
+      el('previous').hidden = true;
+      el('savedTab').classList.remove('active');
+    } else {
+      switchView(records);
+    }
+    if (focus) {
+      const heading = home ? el('homeTitle') : el(records ? 'previous' : 'workspace').querySelector('h1');
+      heading.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+  }
+  for (const [id,hash] of [['homeTab','#home'],['workTab','#calculator'],['savedTab','#records']]) {
+    el(id).onclick = () => {
+      if (location.hash === hash) route(true);
+      else location.hash = hash;
+    };
+  }
+  // Loading a stored record or a backup takes the old calculator from records into edit mode.
+  new MutationObserver(() => {
+    if (location.hash === '#records' && !el('workspace').hidden && el('previous').hidden)
+      location.replace('#calculator');
+  }).observe(el('previous'), {attributes:true, attributeFilter:['hidden']});
+  window.addEventListener('hashchange', () => route(true));
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) {
+      try { typeMode(localStorage.getItem(setting) === '1'); } catch { /* No persistent storage */ }
+    }
+  });
+  route(false);
+})();
 
 </script></body></html>
