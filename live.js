@@ -71,7 +71,7 @@ async function check(g,card){
  if(g.busy)return;
  if(!remote){await update(true);if(!remote)$('notice').textContent='目前無法連線核價，請先參考下方查價時間。';return}
  const seq=sequence,version=feed.updated;
- g.busy=true;renderCard(g,card);
+ g.busy=true;const ctl=card.querySelector('.tools button.strong');if(ctl){ctl.setAttribute('aria-busy','true');ctl.textContent='正在查價…'}
  const list=g.rows.filter(r=>r.check).slice(0,8);
  let n=0;
  await Promise.all(list.map(async row=>{
@@ -82,19 +82,69 @@ async function check(g,card){
   }catch{row.failed=true;row.live=false}
  }));
  g.result=n?'原站核對成功 '+n+' 筆。'+(n<list.length?'其餘保留上次資料。':''):'這次未能確認最新售價，請查看來源與時間。';
- g.busy=false;if(seq===sequence)renderCard(g,card)
+ g.busy=false;
+ if(seq===sequence){
+  const focus=document.activeElement;
+  const id=card.contains(focus)?[...card.querySelectorAll('button,a')].indexOf(focus):-1;
+  const href=focus?.href;
+  renderCard(g,card);
+  if(id>=0){
+   const controls=[...card.querySelectorAll('button,a')];
+   const next=href?controls.find(a=>a.href===href):controls[id];
+   next?.focus({preventScroll:true});
+  }
+ }
+}
+// Recheck a visible comparison once per search. Ignore cards scrolled past quickly.
+const inView=new Map(),pending=new Map();
+let cycle=null,credits=[],lastStart=0;
+function drain(){
+ if(cycle!==null)return;
+ const now=Date.now();
+ credits=credits.filter(t=>now-t<60000);
+ for(const [card,g] of pending){
+  if(!card.isConnected||!inView.has(card)||g.busy||g.result){pending.delete(card);continue}
+  const count=g.rows.filter(r=>r.check).length;
+  if(!count){pending.delete(card);continue}
+  const delay=Math.max(0,lastStart+1100-now,credits.length+count>40?credits[0]+60100-now:0);
+  if(delay>0){cycle=setTimeout(()=>{cycle=null;drain()},delay);return}
+  pending.delete(card);
+  if(!remote||document.hidden)return;
+  credits.push(...Array(count).fill(now));lastStart=now;
+  check(g,card);
+ }
+}
+const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(changes=>{
+ for(const e of changes){
+  const card=e.target,g=inView.get(card);
+  if(!g)continue;
+  clearTimeout(g.timer);pending.delete(card);
+  if(e.isIntersecting&&!g.result&&!g.busy){
+   g.timer=setTimeout(()=>{if(inView.get(card)===g){pending.set(card,g);drain()}},350);
+  }
+ }
+}):null;
+function watch(g,card){
+ if(!observer||!remote||!g.rows.some(x=>x.check))return;
+ inView.set(card,g);observer.observe(card);
+}
+function resetWatch(){
+ observer?.disconnect();
+ for(const g of inView.values())clearTimeout(g.timer);
+ inView.clear();pending.clear();
+ clearTimeout(cycle);cycle=null;
 }
 function more(auto=false){
  const end=Math.min(shown+8,groups.length);
  for(;shown<end;shown++){
   const g=groups[shown],card=put($('results'),'article');renderCard(g,card);
-  if(shown===0&&auto&&remote&&g.rows.some(r=>r.check)&&(query||g.count>1))check(g,card)
+  if(observer)watch(g,card);else if(shown===0&&auto&&remote&&g.rows.some(r=>r.check)&&(query||g.count>1))check(g,card)
  }
  $('more').hidden=shown>=groups.length;
 }
 function render(auto){
  if(!feed)return;
- sequence++;shown=0;collect();
+ resetWatch();sequence++;shown=0;collect();
  $('results').replaceChildren();
  const n=new Set(groups.flatMap(g=>g.rows.map(r=>new URL(r.url).hostname))).size;
  $('groups').textContent=groups.length+' 項 · '+n+' 個來源網站';
@@ -132,5 +182,11 @@ if(good(window.BQ_SNAPSHOT))feed=window.BQ_SNAPSHOT;
 try{const cache=JSON.parse(localStorage.getItem(cached));if(good(cache)&&(!feed||Date.parse(cache.updated)>Date.parse(feed.updated)))feed=cache}catch{}
 if(feed){src(feed);render(false);status()}
 window.addEventListener('hashchange',()=>{query=(params().get('q')||'').trim().slice(0,90);$('kw').value=query;render(true)});
+window.addEventListener('online',()=>update(true));
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)return;
+ if(!remote||!feed||Date.now()-Date.parse(feed.updated)>1800000){update(true);return}
+ for(const [card,g] of inView)if(!g.result&&!g.busy){observer.unobserve(card);observer.observe(card)}
+});
 update(false);
 })();

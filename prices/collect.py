@@ -159,6 +159,9 @@ def extract(k, page, at):
             row.update(max=top)
         if check:
             row.update(check=check,key=key)
+        else:
+            # Match the original price table/listing; keep the product link for readers.
+            row.update(check='extra',key=k,probeUrl=url)
         rows.append(row)
 
     table=list(cells(page))

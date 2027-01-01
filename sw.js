@@ -2,7 +2,7 @@
 // Scope the application shell to this installation, including on shared GitHub Pages origins.
 const base = self.registration.scope;
 const prefix = 'prism-build:' + base + ':';
-const version = prefix + 'v3.0';
+const version = prefix + 'v3.1';
 const files = ['./', './index.html', './live.html', './live.js', './prices/snapshot.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png','./basket.html','./playbook.html','./switch.html','./auction.html','./market.html','./origin.html','./quantities.html','./review.html'];
 const urls = files.map(file => new URL(file, base).href);
 const allowed = new Set(urls);
