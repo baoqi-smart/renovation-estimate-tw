@@ -52,3 +52,32 @@ const rows=cases.map((name,t)=>{
 let report=['## '+(retail?'藥價透視':'工程透視')+' · '+date,'虛構壓力測試，每類 100 組。只測規則組合，比例不代表市場盛行率。','|推演|優惠實付高於最省方案的組數|最大模擬差額 (NT$)|','|---|---:|---:|',...rows.map(r=>'|'+r.name+'|'+r.count+'|'+r.max+'|')].join('\n');
 console.log(report);console.log(JSON.stringify(rows));
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,report+'\n');
+// Only allow-listed categories affect the additional simulation. Use synthetic amounts only.
+if(fs.existsSync('signals.json')){
+ const observed=new Set(JSON.parse(fs.readFileSync('signals.json','utf8')));
+ const modifiers=[
+  ['限量或首購',p=>{p.limit=1;p.regular+=p.other}],
+  ['加購或套餐',p=>p.forced+=1+rnd(p.other)],
+  ['消費門檻',p=>p.gate=p.other*p.want+rnd(p.other)],
+  ['折抵或贈點',p=>{p.later+=p.other;p.fee+=rnd(p.other)}],
+  ['最低數量',p=>p.min=p.want+1],
+  ['另收費用',p=>p.ship+=1+rnd(p.other)],
+  ['長期支出',p=>p.fee+=rnd(12)*Math.ceil(p.other/6)]
+ ];
+ const grouped=[];
+ for(const [tag,change] of modifiers.filter(([k])=>observed.has(k))){
+  let worst=0,blind=null;
+  for(let i=0;i<40;i++){
+   let t=rnd(6);if(t===4)t=0;
+   const p=red(t);change(p);const result=run(p);judge(p,result.best);
+   const more=(result.offer?.total??0)-result.best.total;
+   if(more>worst){worst=more;blind={pair:cases[t],inputs:p}}
+  }
+  grouped.push({tag,more:worst/100,blind});
+ }
+ console.log('Signal variants:',JSON.stringify(grouped));
+ const top=grouped.filter(r=>r.blind).sort((a,b)=>b.more-a.more).slice(0,3);
+ const note=['## 條件交叉推演（'+grouped.length*40+' 組）','從公開用詞衍生假設，金額全為虛構，以最高模擬多付金額排序。',...top.map(({tag,more,blind})=>'- '+tag+' × '+blind.pair+'　NT$'+more)].join('\n');
+ console.log(note);
+ if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,note+'\n');
+}

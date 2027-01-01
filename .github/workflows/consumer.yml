@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Sample public terms and consumer updates
+        run: python3 observe.py
       - name: Compare promotion scenarios with independent invoice calculations
         run: node battle.cjs
       - name: Validate decision rules and release files
