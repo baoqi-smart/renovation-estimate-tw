@@ -16,8 +16,13 @@ out.mkdir(exist_ok=True)
 with sync_playwright() as p:
  b=p.chromium.launch(**({'channel':'msedge'} if sys.platform=='win32' else {}))
  report['browser']=b.version
- for w in [360,390,1280]:
+ for w in [320,360,390,1280]:
   ctx=b.new_context(viewport={'width':w,'height':880},locale='zh-TW',timezone_id='Asia/Taipei')
+  # Verify voice controls deterministically without requiring an installed voice.
+  ctx.add_init_script('''if (typeof SpeechSynthesisUtterance!=="undefined") {
+    speechSynthesis.speak = u => {window.testingText = u.text};
+    speechSynthesis.cancel = () => {window.testingText = null};
+  }''')
   pg=ctx.new_page()
   pg.set_default_timeout(10000)
   errors=[]
@@ -28,7 +33,8 @@ with sync_playwright() as p:
   pg.wait_for_selector('#home')
   pg.wait_for_function('Boolean(navigator.serviceWorker.controller)')
   pg.wait_for_function("document.querySelector('#lookup').offsetHeight>=44")
-  if w==360:pg.click('#largeType')
+  if w in (320,360):pg.click('#largeType')
+  assert pg.locator('.brand').first.bounding_box()['height']>=44
   fit()
   pg.screenshot(path=str(out/f'home-{w}.jpg'),quality=82)
   pg.click('#setupApp');pg.click('#keepBrowsing')
@@ -45,6 +51,15 @@ with sync_playwright() as p:
   if w==360:assert pg.locator('html.big-type').count()==1
   assert pg.locator('article .source').count()>1
   pg.screenshot(path=str(out/f'results-{w}.jpg'),quality=80)
+  if pg.evaluate('typeof SpeechSynthesisUtterance!=="undefined"'):
+   voice=pg.locator('article .voice').first
+   assert voice.bounding_box()['height']>=44
+   voice.click()
+   assert '元' in pg.evaluate('window.testingText')
+   assert voice.inner_text().strip()=='停止朗讀'
+   voice.click()
+   assert pg.evaluate('window.testingText') is None
+   assert voice.inner_text().strip()=='念給我聽'
   pg.fill('#kw','zz_nosuchoffer_baoqi');pg.click('#search button')
   pg.wait_for_selector('#results .panel');fit()
   ctx.set_offline(True)

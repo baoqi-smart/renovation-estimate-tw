@@ -38,6 +38,46 @@ function collect(){
   g.count=new Set(g.rows.map(r=>r.store)).size;return g;
  }).sort((a,b)=>b.score-a.score||b.count-a.count||Number(!!b.rows[0].check)-Number(!!a.rows[0].check));
 }
+let speaking=null;
+function stopSpeech(){
+ if(!speaking)return;
+ const previous=speaking;speaking=null;
+ speechSynthesis.cancel();previous.g.voice?.();
+}
+function voiceControl(card,g,rows){
+ if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance!=='function')return;
+ const ctl=button(card,'',()=>{
+  const stop=speaking?.g===g;
+  stopSpeech();
+  if(stop)return;
+  const item=rows[0];
+  const parts=rows.map(x=>x.store+'，每'+x.unit+x.price+(x.max?' 到 '+x.max:'')+'元。'+
+   (old(x.at)?'這是較舊的價格。':x.live?'剛核對過。':'上次查得的價格。')+(x.notes||''));
+  const u=new SpeechSynthesisUtterance(item.name+'。'+item.spec+'。'+parts.join('。'));
+  u.lang='zh-TW';u.rate=.88;
+  speaking={g,u};g.voice();
+  u.onend=u.onerror=event=>{
+   if(speaking?.u!==u)return;
+   speaking=null;g.voice();
+   if(event.type==='error')put(card,'p','這台裝置暫時無法朗讀，請確認語音與音量設定。','old').setAttribute('role','status');
+  };
+  try{speechSynthesis.speak(u)}catch{u.onerror({type:'error'})}
+ });
+ ctl.className='voice';
+ const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('width','24');icon.setAttribute('height','24');icon.setAttribute('aria-hidden','true');
+ const line=document.createElementNS(icon.namespaceURI,'path');
+ line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');line.setAttribute('stroke-linejoin','round');line.setAttribute('stroke-linecap','round');icon.append(line);ctl.append(icon);
+ const label=put(ctl,'span','');
+ g.voice=()=>{
+  const on=speaking?.g===g;
+  label.textContent=on?'停止朗讀':'念給我聽';
+  ctl.setAttribute('aria-pressed',String(on));
+  line.setAttribute('d',on?'M5 5H19V19H5Z':'M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16 M19 5Q26 12 19 19');
+ };
+ g.voice();
+}
+window.addEventListener('pagehide',stopSpeech);
 function renderCard(g,card){
  card.replaceChildren();const rows=g.rows.slice().sort((a,b)=>a.price-b.price),r=rows[0];
  const canCheck=rows.some(x=>x.check);
@@ -46,6 +86,7 @@ function renderCard(g,card){
    const gap=rows[rows.length-1].price-r.price;
    put(card,'p',g.count+' 家同規格標價'+(gap?'，相差 '+money(gap):'，目前同價'),'best');
  }else if(g.count>1)put(card,'p',g.count+' 家參考資料，請看個別時間和範圍。','cap');
+ voiceControl(card,g,rows);
  const ul=put(card,'ul','','shops');
  for(const x of rows){
    const li=put(ul,'li','','shopline'),line=put(li,'div','','line');
@@ -64,7 +105,6 @@ function renderCard(g,card){
    const goal=r.price;const text='您好，我想確認「'+r.name+'」'+r.spec+'，每'+r.unit+'我的目標是 '+money(goal)+' 以內。請列必要費用和含稅總金額，不加購。若做不到我先不下單。';
    try{await navigator.clipboard.writeText(text);ask.textContent='已複製'}catch{const t=put(card,'textarea',text);t.style.width='100%';t.rows=5;t.setAttribute('aria-label','詢價文字');t.select()}
  });
- if('speechSynthesis' in window)button(tools,'念給我聽',()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(r.name+'。'+r.spec+'。'+rows.map(x=>x.store+'，每'+x.unit+x.price+(x.max?'到'+x.max:'')+'元。'+x.notes).join('。'));u.lang='zh-TW';u.rate=.88;speechSynthesis.speak(u)});
  if(g.result)put(card,'p',g.result,'meta').setAttribute('role','status');
 }
 async function check(g,card){
@@ -144,7 +184,7 @@ function more(auto=false){
 }
 function render(auto){
  if(!feed)return;
- resetWatch();sequence++;shown=0;collect();
+ stopSpeech();resetWatch();sequence++;shown=0;collect();
  $('results').replaceChildren();
  const n=new Set(groups.flatMap(g=>g.rows.map(r=>new URL(r.url).hostname))).size;
  $('groups').textContent=groups.length+' 項 · '+n+' 個來源網站';

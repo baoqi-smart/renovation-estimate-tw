@@ -2,7 +2,7 @@
 
 [手機或電腦開啟工作台](https://baoqi-smart.github.io/renovation-estimate-tw/) · [取得離線版](https://github.com/baoqi-smart/renovation-estimate-tw/releases/latest)
 
-v0.3.1 是給台灣屋主的免費開源試用版。免帳號，試算範例皆為虛構，公開標價附出處。
+v0.3.2 是給台灣屋主的免費開源試用版。免帳號，試算範例皆為虛構，公開標價附出處。
 
 ## 公開查價與大字模式
 
