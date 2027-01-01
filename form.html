@@ -1,0 +1,47 @@
+<div id="editor">
+  <section class="hero contract">
+    <div class="case-inputs">
+      <label>案件名稱<input id="title" maxlength="100" placeholder="例：浴室翻修" autocomplete="off"></label>
+      <label>原約金額（新台幣）<input id="quote" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="輸入總報價"></label>
+    </div>
+    <div class="contract-stats" aria-live="polite">
+      <div><span class="kicker" id="balanceLabel">尚未支付</span><div class="big" id="due">—</div></div>
+      <div class="overview"><div>核定總價<strong id="adjusted">—</strong></div><div>已付款<strong id="paid">—</strong></div><div>待確認追加<strong id="pending">—</strong></div></div>
+      <div class="progress-track"><i id="paymentBar"></i></div>
+      <div class="row"><span id="statusPayment"></span><span id="changes"></span></div>
+    </div>
+  </section>
+  <div class="sections noprint" role="group" aria-label="案件工作區">
+    <button type="button" data-show="book" aria-pressed="true">工程帳本</button>
+    <button type="button" data-show="costs" aria-pressed="false">工料成本</button>
+    <button type="button" data-show="compare" aria-pressed="false">多家比價</button>
+  </div>
+  <div id="book" class="card page" data-ignore><div id="ledgerRoot"></div></div>
+  <div id="costs" class="page" hidden>
+    <section class="card">
+      <div class="row"><h2>工料成本</h2><div class="actions noprint"><button id="pasteToggle" class="compact">貼上明細</button><button id="rfq" class="compact">匯出空白詢價單</button></div></div>
+      <p class="hint">填入每單位的估算成本，固定價格請在上下限填相同金額。未知成本請留空。</p>
+      <div id="pasteBox" hidden data-ignore class="spaced noprint">
+        <label>每行一個工項，或從試算表貼上四欄（名稱、數量、單價下限、單價上限）
+        <textarea id="paste" rows="3" maxlength="100000" placeholder="磁磚 20 平方公尺 800～1000"></textarea></label>
+        <button id="applyPaste" class="primary compact spaced">新增至明細</button>
+      </div>
+      <div id="items"></div><div id="scopeHints"></div>
+      <button id="add" class="compact">＋ 新增工項</button>
+      <div class="dash"><label class="check"><input id="complete" type="checkbox">已含全部履約成本，並核對稅基及核定變更</label></div>
+      <div id="costSummary" aria-live="polite"></div>
+    </section>
+  </div>
+  <section id="compare" class="card page" hidden data-ignore>
+    <div class="row"><h2>多家比價</h2><button class="compact" id="rfqAlt">匯出空白詢價單</button></div>
+    <p class="hint">請先核對施工範圍與交易條件。即使工料成本還沒填齊，只要取得相同規格、稅基及保固的全案報價，仍可比價。</p>
+    <div id="offersRoot"></div><details class="dash"><summary>多家報價很接近，下一步怎麼做？</summary>
+<p class="hint">先核對稅費、供貨條件和共同成本，再分別邀請其他來源獨立報價。留存報價原件、日期與規格。若有多次輪流最低、相同罕見錯字或協議訊息，可整理時間線與其他可能原因。單看價格接近無法認定聯合行為。</p><a href="https://mailbox.ftc.gov.tw/mailbox/" rel="noopener noreferrer" target="_blank">前往公平會信箱，自行確認內容後送件</a></details>
+    <div class="dash">
+      <h2>議價參考</h2>
+      <p class="hint" id="negotiationBasis"></p>
+      <div id="negotiationRoot"></div>
+      <p class="hint">談總價時，也可一起確認付款節點、驗收標準、保固期限與修繕時限。已簽約案件仍按原約及雙方確認的變更付款，請勿自行扣款或停付。</p>
+    </div>
+  </section>
+</div>

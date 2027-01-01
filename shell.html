@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d3449"><meta name="description" content="核對材料、人工和變更，掌握每一筆待付款。">
+<title>工程透視｜工程預算與請款</title>
+<script>if(location.protocol==='https:'){for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','apple-touch-icon.png'],['icon','icon-192.png']]){const el=document.createElement('link');el.rel=rel;el.href=href;document.head.append(el)}}</script>
+<style>/* CSS */</style></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true"></span>工程透視</div>
+<nav><button id="workTab" class="active">工作台</button><button id="savedTab">案件紀錄 <span style="margin-left:4px" id="count">0</span></button></nav></header>
+<main>
+<div id="workspace">
+<div class="intro row"><div><h1>工程預算與請款</h1><p>核對材料、人工和變更，掌握每一筆待付款。</p></div>
+<div class="actions noprint"><button id="blank">＋ 新案件</button><button id="example" class="clean">載入範例</button><button id="help" class="clean">使用說明</button></div></div>
+<div class="row tools"><span class="sample" id="demoTag">虛構範例・非市場行情</span><span id="location" class="muted">草稿自動存在此瀏覽器</span></div>
+<!-- CONTENT -->
+<div class="actions noprint"><button id="save" class="primary">存入紀錄</button><button id="print">列印 / 存 PDF</button><button id="export">匯出試算</button></div>
+</div>
+<section id="previous" hidden><div class="intro row"><h1>案件紀錄</h1><div class="actions"><button id="backup">備份到檔案</button><button onclick="document.getElementById('restore').click()">匯入 JSON</button><input hidden id="restore" type="file" accept=".json,application/json"></div></div>
+<div class="card"><label>搜尋紀錄<input id="filter" type="search" placeholder="案名或報價金額"></label><div id="history-list"></div></div>
+<p class="hint">只保存在目前瀏覽器。若要換機或清除瀏覽器資料，請先備份。備份含完整紀錄及當前草稿，請自行妥善保存。</p></section>
+</main>
+<footer><div class="row"><span>寶淇智慧科技　·　工程透視 v0.1.0</span><a href="https://github.com/baoqi-smart/renovation-estimate-tw" target="_blank" rel="noopener noreferrer">原始碼與貢獻指南 ↗</a></div>
+<p>AGPL-3.0-only　·　本機試算，資料不會自動上傳。手機可從瀏覽器選單加入主畫面。</p></footer>
+<dialog id="guide"><h2>工程透視怎麼用？</h2><p>1. 輸入原約金額和工料明細。每列填估算成本上下限，整筆費用的數量填 1。成本應與報價採相同稅基、範圍與時期。</p><p>2. 工程帳本可以記付款和變更。待議項目確認後編輯原紀錄，避免重複計算。核定變更後須同步補齊成本。</p><p>3. 空白詢價單僅保留工項描述及數量。寄給廠商前請確認描述中沒有姓名、地址或舊價。工法、材料和排除項目要逐列確認。</p><p>4. 存入紀錄即保留一份版本，可於「案件紀錄」中帶回或下載備份。</p><form method="dialog"><button class="primary wide">關閉</button></form></dialog>
+<div role="status" id="notice" hidden></div>
+<script>
+/* JAVASCRIPT */
+</script></body></html>

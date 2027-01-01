@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "工程透視",
+  "short_name": "工程透視",
+  "description": "拆解裝潢營造工料成本，核對報價和毛利區間。",
+  "lang": "zh-TW",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d3449",
+  "theme_color": "#1d3449",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
