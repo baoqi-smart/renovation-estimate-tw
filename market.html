@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d3449">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>工程透視｜歷史實付價</title>
+<style>
+:root{--deep:#1d3449;--accent:#ad541f;--light:#ffd39f;--edge:#d4dce0;--sub:#516577;--tint:#f9eee5}
+*{box-sizing:border-box}
+body{background:#f5f5f2;color:var(--deep);margin:0;font:15px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1060px,94%);margin:auto}
+header,footer,.row,.brand{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--edge)}
+a{color:var(--accent);text-underline-offset:4px}
+header a{text-decoration:none;font-weight:700}
+.brand{font-size:20px;color:var(--deep)}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--deep)}
+.mark:before{content:'';background:var(--light);width:20px;height:18px;clip-path:polygon(0 47%,50% 0,100% 47%,100% 100%,65% 100%,65% 62%,35% 62%,35% 100%,0 100%)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.04em;line-height:1.35;margin:24px 0 6px}
+h2{font-size:19px}
+small,.note,footer,.meta{font-size:13px;color:var(--sub)}
+.layout,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.layout,section+section{margin-top:16px}
+.pair{gap:10px}
+section,article{display:grid;gap:12px;min-width:0}
+section{border:1px solid var(--edge);border-radius:18px;background:white;padding:20px}
+label{font-weight:600;font-size:14px;min-width:0}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:10px;padding:9px 11px;min-height:44px;background:white}
+input,select,textarea{display:block;width:100%;font-size:16px;margin-top:4px;min-width:0;font-weight:400}
+textarea{resize:vertical}
+.check{display:flex;gap:9px;align-items:flex-start}
+input[type=checkbox]{accent-color:var(--accent);width:19px;height:19px;min-height:0;margin:2px 0 0;flex-shrink:0}
+button{font-weight:650;color:var(--accent);cursor:pointer;font-size:14px}
+button:hover{background:var(--tint)}
+.primary{background:var(--accent);border-color:var(--accent);color:white}
+.primary:hover{background:var(--deep)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.hero{background:var(--deep);color:white;border:0}
+.hero h2,.hero b{color:var(--light)}
+.hero b{display:block;font-size:clamp(19px,2.3vw,28px);overflow-wrap:anywhere;line-height:1.35;margin:4px 0}
+.hero small{color:#ffffffd9}
+.hero .pair>div{padding:12px;border-radius:12px;background:#ffffff0d}
+.box,.msg{background:var(--tint);padding:12px;border-radius:10px;font-size:14px;overflow-wrap:anywhere}
+.msg:empty,[hidden]{display:none}
+article{gap:5px;padding-top:14px;margin-top:14px;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+article .row{justify-content:start}
+article button{padding:6px 12px}
+summary{cursor:pointer;color:var(--accent);font-weight:700}
+details[open] summary{margin-bottom:12px}
+footer{padding:22px 0 34px}
+@media(max-width:780px){.layout{grid-template-columns:minmax(0,1fr)}main,header,footer{max-width:620px}section{padding:16px}header{padding:12px 0}.stack{display:contents}.hero{grid-row:2}section+section{margin-top:0}}
+@media(max-width:380px){.pair{grid-template-columns:minmax(0,1fr)}.hero .pair{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .pair>div{padding:8px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>工程透視</a><a href="./index.html">回工程試算 →</a></header>
+<main>
+<h1>同樣條件，曾經付過多少？</h1>
+<p>只記已成交的實付總額。過去有人付過的價格，今天還需要重新詢問。</p>
+<div class="layout">
+<div class="stack">
+<section>
+<h2>比對條件</h2>
+<label>工項、材料品牌與規格<input id="item" maxlength="88" placeholder="例　地磚鋪設、型號與尺寸"></label>
+<label>施工範圍、現場條件及保固<textarea id="terms" maxlength="200" rows="2" placeholder="例　含拆除清運、一樓、無搬運費、保固一年"></textarea></label>
+<div class="pair">
+<label>地區<select id="region"><option value="">選擇地區</option></select></label>
+<label>計價單位<select id="unit"></select></label>
+<label>總數量<input id="qty" type="number" min="0.001" step="0.001" max="100000000" inputmode="decimal" placeholder="填入實際數量"></label>
+<label>目前報價（元，選填）<input id="now" type="number" min="0.01" step="0.01" max="1000000000" inputmode="decimal" placeholder="含稅費的總價"></label>
+</div>
+<p class="note">名稱、條件、地區、單位與數量都相符才比較。含稅、工料、清運及核准追加減都要算入。更改條件後請重新核對目前報價。</p>
+</section>
+<section>
+<h2>記一筆過去的成交</h2>
+<p class="note">沿用上方比對條件。只填完工結清的總額，估價單、訂金與單期付款不計。</p>
+<div class="pair">
+<label>成交日期<input type="date" id="date" min="1900-01-01"></label>
+<label>實付總額（元）<input id="paid" type="number" min="0.01" max="1000000000" step="0.01" inputmode="decimal"></label>
+</div>
+<label>資料依據<select id="source"><option value="self">本人自述</option><option value="noted">本人已核對憑證</option></select></label>
+<label id="noteBox" hidden>核對摘要（只留本機）<input id="note" maxlength="140" placeholder="只寫憑證類型和核對項目"></label>
+<button id="add" class="primary">加入實付紀錄</button>
+<p class="msg" id="result" role="status"></p>
+</section>
+<section>
+<details id="exchange">
+<summary>匯入或下載匿名成交卡</summary>
+<p class="note">從紀錄選「產生成交卡」預覽，或在下方貼入一張 JSON。只分享必要欄位，沒有姓名、店名或地址欄。分享前請檢查文字中是否仍有可識別資訊。憑證摘要及目前報價不會匯出。</p>
+<label>單張卡片 JSON<textarea id="json" rows="6" maxlength="3000" spellcheck="false" placeholder="貼上同一工具產生的成交卡"></textarea></label>
+<div class="row"><button id="load">匯入這張卡</button><button id="download" disabled>下載預覽卡</button></div>
+<label>或選擇 JSON 檔<input type="file" accept=".json,application/json" id="file"></label>
+<p class="msg" id="status" role="status"></p>
+</details>
+</section>
+</div>
+<div class="stack">
+<section class="hero" aria-live="polite">
+<h2 id="count">同條件實付紀錄</h2>
+<div class="pair"><div>歷史最低總額<b id="low">—</b><small id="lowDate"></small></div><div>近 30 天最低<b id="recent">—</b><small id="recentDate"></small></div></div>
+<p id="gap"></p>
+<small>限本機同條件紀錄，近 30 天含台灣今天。自述及匯入內容均未經平台驗證，無法保證現在有相同報價。</small>
+</section>
+<section>
+<h2>帶著紀錄詢價</h2>
+<label class="check"><input id="free" type="checkbox" checked>只詢價，保留不發包的選擇</label>
+<label>詢價文字<textarea id="message" rows="6" readonly></textarea></label>
+<button id="copy">複製詢價文字</button>
+<p class="msg" id="copyStatus" role="status"></p>
+</section>
+<section>
+<div class="row"><h2 id="n">本機紀錄</h2><button id="clear">全部清除</button></div>
+<label class="check"><input id="keep" type="checkbox">保留在此瀏覽器，含核對摘要</label>
+<p class="note">未勾選時只在本頁保留。勿輸入個資或單據號碼，不需提供收據或照片。相同條件、日期及總額只計一次。</p>
+<p id="storage" class="msg" role="status"></p>
+<div id="history"></div>
+</section>
+</div>
+</div>
+</main>
+<footer><span>寶淇智慧科技　·　工程透視　·　離線使用，無自動上傳</span><a href="https://github.com/baoqi-smart/renovation-estimate-tw" target="_blank" rel="noopener noreferrer">AGPL-3.0-only　原始碼 ↗</a></footer>
+<script>
+(()=>{
+'use strict';
+const app='build',key='baoqi-market-v1-'+app;
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),tx=(id,s)=>$(id).textContent=s;
+const dateAt=offset=>new Date(Date.now()+28800000+offset*86400000).toISOString().slice(0,10);
+const regions='北部 中部 南部 東部 離島'.split(' '),units='式 坪 平方公尺 公尺 尺 才 立方公尺 組 樘 台 件 工日'.split(' ');
+regions.forEach(x=>$('region').add(new Option(x,x)));units.forEach(x=>$('unit').add(new Option(x,x)));
+const money=n=>'NT$'+n.toLocaleString('zh-TW',{maximumFractionDigits:2});
+const tidy=s=>s.trim().replace(/\s+/g,' ');
+const clean=(s,max)=>typeof s==='string'&&s.length<=max&&tidy(s)&&!/[<>\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/u.test(s);
+const price=n=>Number.isFinite(n)&&n>0&&n<=1e9&&Math.round(n*100)/100===n;
+const fields=['item','terms','region','unit','qty'];
+function context(){return {item:tidy(v('item')),terms:tidy(v('terms')),region:v('region'),unit:v('unit'),qty:Number(v('qty'))}}
+function ready(d){return clean(d.item,88)&&clean(d.terms,200)&&regions.includes(d.region)&&units.includes(d.unit)&&Number.isFinite(d.qty)&&d.qty>0&&d.qty<=1e8&&Math.round(d.qty*1000)/1000===d.qty}
+function check(d){
+ if(!d||d.v!==1||d.app!==app||!ready(d)||!price(d.paid)||!['self','noted'].includes(d.source)||typeof d.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(d.date)||d.date<'1900-01-01'||d.date>dateAt(0)||!Number.isFinite(Date.parse(d.date))||new Date(d.date).toISOString().slice(0,10)!==d.date)throw Error('請核對工具、比對條件、數量、成交日期與實付總額。');
+ return {v:1,app,item:tidy(d.item),terms:tidy(d.terms),region:d.region,unit:d.unit,qty:d.qty,date:d.date,paid:d.paid,source:d.source};
+}
+const same=(a,b)=>fields.every(k=>a[k]===b[k]);
+const duplicate=(a,b)=>same(a,b)&&a.date===b.date&&a.paid===b.paid;
+const description=d=>d.item+'，'+d.qty+d.unit+'，'+d.region+'，'+d.terms;
+const evidence=d=>(d.imported?'匯入 · ':'')+(d.source==='noted'?'填報者稱已核對憑證':'填報者自述');
+let rows=[];
+function persist(){
+ try{
+  if($('keep').checked)localStorage.setItem(key,JSON.stringify(rows));else localStorage.removeItem(key);
+  tx('storage','');
+ }catch{tx('storage','無法寫入或清除瀏覽器儲存空間。請檢查瀏覽器權限，並另存需要的成交卡。')}
+}
+function restore(){
+ try{
+  const data=JSON.parse(localStorage.getItem(key)||'null');
+  if(!Array.isArray(data)||data.length>300)return;
+  $('keep').checked=true;
+  for(const r of data){
+   const d=check(r);
+   if(rows.some(x=>duplicate(d,x)))continue;
+   d.imported=!!r.imported;d.note=!d.imported&&clean(r.note,140)?r.note:'';rows.push(d);
+  }
+ }catch{tx('storage','部分舊資料無法讀取，本頁仍可使用。')}
+}
+function render(){
+ $('date').max=dateAt(0);
+ const c=context(),ok=ready(c),offer=Number(v('now'));
+ const list=ok?rows.filter(d=>same(d,c)).sort((a,b)=>a.paid-b.paid||b.date.localeCompare(a.date)):[];
+ const low=list[0],recent=list.find(d=>d.date>=dateAt(-29));
+ for(const [id,r] of [['low',low],['recent',recent]]){
+  tx(id,r?money(r.paid):'—');tx(id+'Date',r?r.date+' · '+evidence(r):'暫無紀錄');
+ }
+ tx('count','同條件實付紀錄　'+list.length+' 筆');
+ const below=low&&price(offer)&&offer>low.paid;
+ tx('gap',!ok?'填妥比對條件，或從紀錄帶入。':!low?'暫無同條件成交。':!price(offer)?'填入目前總價，即可核對價差。':below?'目前報價比歷史最低多 '+money((Math.round(offer*100)-Math.round(low.paid*100))/100)+'。':'同條件紀錄中沒有更低的成交總額。');
+ let msg=ok?'您好，想詢問'+description(c)+'。':'請先填妥比對條件。';
+ if(below)msg+='我看到一筆 '+low.date+' 的過去實付紀錄（'+evidence(low)+'），總額 '+money(low.paid)+'。我知道不一定還有這個價格，請問現在有機會比照或提供更優惠的條件嗎？';
+ else if(ok)msg+='請問目前含稅及全部費用的優惠總額是多少？';
+ if(ok)msg+='請一併列明適用條件與有效期限。'+($('free').checked?'這次只詢價，尚未決定發包，也請先不要備料或進場。':'');
+ $('message').value=msg;$('copy').disabled=!ok;tx('copyStatus','');
+}
+function setCard(s=''){
+ $('json').value=s;$('download').disabled=!s;tx('status','');
+}
+function apply(r){
+ fields.forEach(k=>$(k).value=r[k]);$('now').value='';render();
+}
+function history(){
+ const host=$('history');host.replaceChildren();tx('n','本機紀錄　'+rows.length+' 筆');$('clear').disabled=!rows.length;
+ if(!rows.length){host.textContent='可手動加入或匯入一張匿名成交卡。';return}
+ function add(el,tag,s,cls=''){const n=document.createElement(tag);n.textContent=s;n.className=cls;el.append(n);return n}
+ for(const r of rows.slice().sort((a,b)=>b.date.localeCompare(a.date))){
+  const line=add(host,'article','');
+  add(line,'b',r.date+'　'+money(r.paid));
+  add(line,'p',description(r));
+  add(line,'small',evidence(r)+(r.note?' · '+r.note:''));
+  const bar=add(line,'div','','row');
+  add(bar,'button','帶入條件').onclick=()=>{apply(r);$('now').focus()};
+  add(bar,'button','產生成交卡').onclick=()=>{setCard(JSON.stringify(check(r),null,2));$('exchange').open=true;$('json').focus();$('json').select()};
+  add(bar,'button','刪除').onclick=()=>{
+   if(!confirm('刪除這一筆本機紀錄？'))return;
+   rows=rows.filter(x=>x!==r);setCard();changed();
+  };
+ }
+}
+function changed(){if($('keep').checked)persist();render();history()}
+function insert(d){
+ if(rows.some(x=>duplicate(d,x)))throw Error('已有相同條件、日期與總額的紀錄，未重複加入。');
+ if(rows.length>=300)throw Error('已達 300 筆，請先整理本機紀錄。');
+ rows.unshift(d);changed();
+}
+$('add').onclick=()=>{
+ try{
+  const d=check({...context(),v:1,app,source:v('source'),date:v('date'),paid:Number(v('paid'))});
+  if(d.source==='noted'){
+   if(!clean(v('note'),140))throw Error('請填寫去識別的核對摘要。');
+   d.note=v('note');
+  }
+  insert(d);$('paid').value=$('note').value=$('date').value='';$('source').value='self';$('noteBox').hidden=true;
+  tx('result','已加入 '+d.date+' 的 '+money(d.paid)+' 實付紀錄。');
+ }catch(e){tx('result',e.message)}
+};
+function load(s){
+ try{
+  if(s.length>3000)throw Error('僅接受單張成交卡。');
+  const data=JSON.parse(s),d=check(data);
+  if(Object.keys(data).length!==Object.keys(d).length)throw Error('卡片欄位不符。');
+  d.imported=true;insert(d);apply(d);setCard();
+  tx('status','已匯入並切換至該條件。請重新填寫目前報價。');
+ }catch(e){tx('status',e instanceof SyntaxError?'無法讀取 JSON，請檢查卡片。':e.message)}
+}
+$('load').onclick=()=>load(v('json'));
+$('file').onchange=async()=>{
+ const f=$('file').files[0];$('file').value='';if(!f)return;
+ if(f.size>9000||!f.name.toLowerCase().endsWith('.json'))return tx('status','請選 9 KB 內的 JSON 成交卡。');
+ try{load(await f.text())}catch{tx('status','無法開啟檔案。')}
+};
+$('json').oninput=()=>{$('download').disabled=true;tx('status','')};
+$('download').onclick=()=>{
+ if($('download').disabled)return;
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([v('json')],{type:'application/json'}));
+ link.download=app+'-deal.json';
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+$('clear').onclick=()=>{if(confirm('清除本機全部成交紀錄與摘要？')){rows=[];setCard();changed();tx('result','')}};
+$('keep').onchange=persist;
+$('source').onchange=()=>{$('noteBox').hidden=v('source')!=='noted'};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('message').value);tx('copyStatus','已複製，請自行核對後使用。')}
+ catch{$('message').focus();$('message').select();tx('copyStatus','已選取文字，請使用裝置的複製功能。')}
+};
+for(const id of [...fields,'now','free']){
+ $(id).oninput=()=>{if(fields.includes(id))$('now').value='';render()};
+}
+restore();if(rows.length)apply(rows[0]);else render();history();
+window.addEventListener('focus',render);
+})();
+</script>
+</body></html>

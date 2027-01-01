@@ -1,0 +1,27 @@
+name: Consumer red and blue simulation
+on:
+  schedule:
+    - cron: '17 0 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compare promotion scenarios with independent invoice calculations
+        run: node battle.cjs
+      - name: Validate decision rules and release files
+        run: |
+          node --test *test.cjs
+          node bundle.cjs
+          git diff --exit-code -- index.html

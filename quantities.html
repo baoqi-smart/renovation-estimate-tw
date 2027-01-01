@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d3449">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>工程透視｜工程量複核與追加單價</title>
+<style>
+*{box-sizing:border-box}body{--ink:#1d3449;--warm:#ad541f;--line:#d5dfe4;--sub:#506476;margin:0;background:#f5f5f2;color:var(--ink);font:15px/1.6 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:0 24px 30px}header,.row,footer,.tools,.check{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.row,footer{justify-content:space-between}header{min-height:72px;border-bottom:1px solid var(--line)}
+a{color:var(--warm);text-underline-offset:3px}.brand{font-size:21px;font-weight:bold;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+i{display:grid;place-items:center;background:var(--ink);border-radius:10px;width:34px;height:34px}i:before{content:'';background:#ffc187;width:21px;height:18px;clip-path:polygon(0 48%,50% 0,100% 48%,100% 100%,64% 100%,64% 63%,36% 63%,36% 100%,0 100%)}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px);line-height:1.4}h2{font-size:19px}.intro{margin:21px 0 13px}.badge{background:#fae7d4;padding:4px 9px;color:#86431d;font-size:13px;border-radius:8px;font-weight:bold}
+p,footer,small{font-size:14px;color:var(--sub)}.tools{margin-top:12px}
+button,select,input,textarea{font:inherit;color:var(--ink);background:white;border:1px solid #c6d2db;border-radius:9px;min-width:0}button{min-height:42px;cursor:pointer;font-weight:650;font-size:14px;padding:8px 14px}button:hover{background:#fff0e2}.main{background:var(--warm);border-color:var(--warm);color:white}.main:hover{background:#853e12}
+label{font-size:14px;color:var(--sub);min-width:0;font-weight:550}
+select,input,textarea{width:100%;margin-top:3px;padding:8px;display:block;min-height:43px;font-size:16px}
+input[type=checkbox]{width:19px;min-height:0;height:19px;accent-color:var(--warm);margin:0}.check{margin:7px 0}.check label{display:flex;gap:6px;align-items:center;margin-right:10px}
+:focus-visible{outline:3px solid #dd9056;outline-offset:2px}textarea{resize:vertical}
+.grid,.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px;margin:11px 0}.wide{grid-column:span 2}
+.stats{background:var(--ink);color:#dfeaf4;border-radius:16px;margin:14px 0 9px;padding:20px;gap:15px;font-size:14px}
+.stats b{display:block;font-size:clamp(19px,2.2vw,25px);color:#ffc187;overflow-wrap:anywhere}.stats small{display:block;color:#dfeaf4;font-size:13px}
+section,article{background:white;border:1px solid var(--line);border-radius:16px;margin:15px 0;padding:19px 21px;overflow-wrap:anywhere}
+article h2{color:var(--warm);font-size:17px}.result{margin-top:12px;padding:11px;background:#f1f5f7;border-radius:9px;font-size:14px;white-space:pre-line}.rule{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+#msg,#note{color:#953e13}footer{margin-top:24px;font-size:13px}#paper,[hidden]{display:none!important}
+@media(max-width:760px){main{padding:0 13px 20px}header{min-height:60px}.brand{font-size:19px}.stats,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats,article,section{padding:14px}button{padding:7px 10px}.intro{margin-top:16px}.unit{grid-column:span 2}.check{gap:12px}label{font-size:13px}}
+@page{size:A4;margin:16mm}
+@media print{main{display:none}body{color:black;background:white}#paper{display:block!important;font:11pt/1.6 serif;white-space:pre-wrap;overflow-wrap:anywhere;orphans:3;widows:3}}
+</style>
+<body><main>
+<header><a class="brand" href="./index.html"><i aria-hidden="true"></i>工程透視</a><a href="./index.html">回工程帳本</a></header>
+<div class="row intro"><h1>工程量複核與追加單價</h1><span id="mode" class="badge"></span></div>
+<p>先核對原範圍數量，再把同規格追加的單價寫入附件。全部金額採相同稅基，以新台幣計。</p>
+<div class="tools"><button id="blank" class="main">新建</button><button id="demo">看範例</button><button id="save">儲存進度</button><button id="load">讀取進度</button><input type="file" id="file" accept=".json" hidden><a href="#schedule">編輯約定附件</a></div>
+<p id="msg" role="status"></p>
+<div class="stats" aria-live="polite">
+<div>原報高於實測<b id="over"></b><small id="overInfo"></small></div>
+<div>超出已鎖單價<b id="gap"></b><small id="gapInfo"></small></div>
+<div>待簽追加<b id="pending"></b><small id="pendingInfo"></small></div>
+<div>已簽追加<b id="signed"></b><small id="signedInfo"></small></div>
+</div>
+<p id="summary"></p>
+<p>差額只列正差，未齊項目不計，與追加款可能重疊，請勿相加。固定總價須按主約協商，數量差不直接扣款。</p>
+<section><h2>非必要追加可以先不做嗎？</h2>
+<div id="plan" class="result" aria-live="polite"></div>
+<p>逐項選擇取消或延後。只計未簽、未施工且可省略的追加，已簽項目須另議。先確認不影響結構、消防、用電、防水與法定要求。延期可能再收進場費，延後支出不算永久節省。</p>
+<h2 class="rule">怎麼量才可比？</h2>
+<p>先對齊圖說版本、計量單位、門窗扣除、損耗與進位規則。例如牆面長 6 公尺 × 高 3 公尺 − 約定扣除 2 平方公尺，實測淨面積為 16 平方公尺。原範圍實測排除另列追加，勿重複計量。</p>
+<p class="rule">從安全可及處丈量，隱蔽、高處或帶電區交由專業人員複核。未知留空，確定沒有追加才填 0。單價含相同工料、運送、稅費與保固範圍。</p><p>數量低於 10 萬，最多三位小數。單價低於 1,000 萬，最多兩位小數。請勿輸入千分位或負號。</p></section>
+<div id="rows"></div>
+<template id="tpl">
+<article><div class="row"><h2></h2><button>移除工項</button></div>
+<div class="grid">
+<label class="wide">工項、位置、規格<input maxlength="150" placeholder="例：客廳牆面乳膠漆兩道"></label>
+<label class="wide">計價單位<input maxlength="20" placeholder="例：平方公尺"></label>
+<label>原報數量<input inputmode="decimal" maxlength="20"></label>
+<label>原範圍實測量<input inputmode="decimal" maxlength="20"></label>
+<label class="unit">原報單價<input inputmode="decimal" maxlength="20"></label>
+<label class="unit">擬鎖／已鎖追加單價<input inputmode="decimal" maxlength="20"></label>
+<label class="wide">計算式、量測日期及圖照索引<input maxlength="240" placeholder="含扣除、損耗及取整方式"></label>
+<label>本次追加數量<input inputmode="decimal" maxlength="20"></label>
+<label>廠商請求單價<input inputmode="decimal" maxlength="20"></label>
+<label class="wide">追加範圍、鎖價條款及變更單編號<input maxlength="200" placeholder="請註明對應單據和適用期限"></label>
+</div>
+<div class="check"><label><input type="checkbox">單價已書面鎖定</label><label><input type="checkbox">本次請求已雙方簽認</label></div>
+<p>先核對書面依據再勾選。更動規格、單位、鎖價或單據後須重新勾選，修改請求會清除該次簽認。</p>
+<label>本次追加取捨（取消或延後前，請確認尚未施作且可安全省略）<select>
+<option value="keep">保留或待確認</option><option value="skip">非必要，提議本次歸零</option><option value="later">非必要，延後另議</option>
+</select></label>
+<div class="result"></div></article>
+</template>
+<button id="add">＋ 加一個工項</button>
+<section id="schedule"><div class="row"><h2>主約附件 · 數量與單價表</h2><span class="badge">協商草稿</span></div>
+<p>下方可直接編輯。手動修改後會保留文字，如需帶入新數字請重建草稿。列印與下載僅含本文。</p>
+<div class="tools"><button id="generate">依工項重建草稿</button><span id="note" role="status"></span></div>
+<textarea id="terms" aria-label="主約附件全文" rows="15" maxlength="120000" spellcheck="false"></textarea>
+<div class="tools"><button class="main" id="print">列印 / 存 PDF</button><button id="download">下載附件 TXT</button></div>
+</section>
+<p>本機計算，離開前請儲存進度。JSON 含工項及附件全文，可自行保管並在本頁讀取。</p>
+<footer><span>寶淇智慧科技 · 工程透視</span><a href="https://github.com/baoqi-smart/renovation-estimate-tw" rel="noopener noreferrer">AGPL-3.0-only · 原始碼 ↗</a></footer>
+</main><pre id="paper"></pre>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),say=(id,s)=>$(id).textContent=s;
+let rows=[],demo=false,manual=false,stale=false,dirty=false;
+const samples=[
+['客廳牆面乳膠漆兩道','平方公尺','35','30','1100','1200','圖 A，12 × 3 − 6，開口已扣','4','1700','新增走廊牆面，主約附件 A-1，工期內',true,false,'skip'],
+['餐廳插座含配線','處','12','12','1500','1500','圖 B，依標示點位共 12 處','2','1500','餐桌兩處，附件 B-1，變更單 B-2',true,true,'keep']];
+const empty=Array(10).fill('').concat(false,false,'keep');
+function num(s,d=2){
+if(d===3&&Number(s)>=1e5||!/^\d{1,7}(\.\d+)?$/.test(s)||(s.split('.')[1]||'').length>d)return null;
+return Math.round(Number(s)*10**d)
+}
+const mul=(q,p)=>q===null||p===null?null:Number((BigInt(q)*BigInt(p)+500n)/1000n);
+const fmt=n=>n===null?'待補':'NT$'+(n/100).toLocaleString('zh-TW',{maximumFractionDigits:2});
+function calc(v){
+const [name,unit,q,m,p,l,proof,a,r,ref,lock,yes]=v;
+const Q=num(q,3),M=num(m,3),P=num(p),L=num(l),A=num(a,3),R=num(r);
+const valid=!!(name&&unit),locked=!!(valid&&lock&&ref&&L!==null);
+const base=valid&&Q!==null&&M!==null&&P!==null?mul(Math.abs(Q-M),P):null;
+const over=base===null?null:Q>M?base:0;
+const amount=A===0?0:valid?mul(A,R):null;
+const signed=!!(yes&&ref&&amount!==null&&A>0);
+const gap=A===0?0:amount!==null&&locked?Math.max(amount-mul(A,L),0):null;
+const choice=v[12]||'keep';
+const action=!yes&&amount!==null&&A>0?choice:'keep';
+const line=[
+base===null?'原範圍待補':Q===M?'原報與實測相同':(Q>M?'原報較多 ':'實測較多 ')+Math.abs(Q-M)/1000+' '+unit+'，按原價差 '+fmt(base),
+proof?'':'請補量測依據',
+locked?'已鎖價':lock?'鎖價資料不足':'尚未鎖價',
+A===0?'無追加':(signed?'已簽追加 ':'待簽追加 ')+fmt(amount)+(gap===null?'，單價差待核':'，超出鎖價 '+fmt(gap)),
+yes&&!signed?'請補齊簽認依據、數量與價格':'',
+action==='skip'?'擬取消，未簽追加改為零':action==='later'?'擬延後，本期不做，另議進場費':choice!=='keep'?'本項須另議，未列入縮減試算':''
+].filter(Boolean).join(' ｜ ');
+return {over,gap,amount,signed,locked,line,action,under:base!==null&&M>Q?base:0,active:A!==0}
+}
+function read(row){return row.inputs.map(i=>i.type==='checkbox'?i.checked:i.value.trim()).concat(row.el.querySelector('select').value)}
+function add(v=empty){
+const el=$('tpl').content.firstElementChild.cloneNode(true),inputs=[...el.querySelectorAll('input')],row={el,inputs};
+inputs.forEach((i,j)=>{if(j>=10)i.checked=v[j];else i.value=v[j]});
+const select=el.querySelector('select');select.value=v[12]||'keep';
+el.oninput=e=>{const i=inputs.indexOf(e.target);if([0,1,7,9,11].includes(i)||inputs[11].checked)select.value='keep';if([0,1,5,9].includes(i))inputs[10].checked=false;if([0,1,5,7,8,9].includes(i))inputs[11].checked=false;changed()};
+el.querySelector('button').onclick=()=>{
+if(!confirm('移除這一項？'))return;
+rows=rows.filter(r=>r!==row);el.remove();if(!rows.length)add();changed()
+};
+rows.push(row);$('rows').append(el)
+}
+function render(){
+const sums={over:0,gap:0,pending:0,signed:0},counts={...sums},lines=[];
+let under=0,missing=0,skip=0,later=0;
+rows.forEach((row,i)=>{
+const v=read(row),c=calc(v),[name,unit,q,m,p,l,proof,a,r,ref]=v;
+row.el.querySelector('h2').textContent='工項 '+(i+1);
+row.el.querySelector('select').disabled=v[11];
+row.el.querySelector('.result').textContent=c.line;
+for(const key of ['over','gap'])if(c[key]!==null){counts[key]++;sums[key]+=c[key]}
+if(c.active){
+if(c.amount===null)missing++;
+else{const k=c.signed?'signed':'pending';sums[k]+=c.amount;counts[k]++}
+}
+under+=c.under;
+if(c.action==='skip')skip+=c.amount;
+if(c.action==='later')later+=c.amount;
+const n=s=>num(s,3)===null?'待補':s;
+lines.push((i+1)+'　'+(name||'待填工項')+'（'+(unit||'待填單位')+'）\n原報 '+n(q)+' × '+fmt(num(p))+'，原範圍實測 '+n(m)+'。依據 '+(proof||'待補')+'。\n'+(c.locked?'已鎖':'擬鎖')+'追加單價 '+fmt(num(l))+'，本次請求 '+n(a)+' × '+fmt(num(r))+'。\n範圍及文件 '+(ref||'待補')+'。\n'+c.line+'。')
+});
+for(const key in sums){
+const diff=['over','gap'].includes(key);
+say(key,fmt(!counts[key]&&(diff||missing&&key==='pending')?null:sums[key]));
+say(key+'Info',diff?'已核算 '+counts[key]+' / '+rows.length+' 項':counts[key]+' 項有金額')
+}
+const known=counts.pending||!missing;
+say('plan','擬取消 '+fmt(skip)+'　延後支出 '+fmt(later)+'\n若雙方同意，本期待簽 '+fmt(known?sums.pending:null)+' → '+fmt(known?sums.pending-skip-later:null)+(missing?'（另有待補項目）':'')+'。未另扣鎖價差。');
+say('summary','實測較多另列 '+fmt(counts.over?under:null)+'。另有 '+missing+' 項追加數量或金額未齊。');
+say('mode',demo?'虛構範例 · 非行情':'本機試算');
+if(!manual){
+$('terms').value=['工程量複核及追加單價約定表（協商草稿）',demo?'【虛構示例，請勿直接簽署】':'請填妥後由雙方確認並各執一份。','甲方（業主）＿＿＿＿　乙方（承攬人）＿＿＿＿\n工程及主約編號＿＿＿＿　圖說版本＿＿＿＿\n稅費基準＿＿＿＿　單價有效期＿＿＿＿',
+'一、雙方依相同規格、工法、單位及以下量測規則複核，扣除、損耗、進位及驗收方式為＿＿＿＿。隱蔽工程於覆蓋前共同記錄。原範圍與追加分開，不重複計量。',...lines,
+'二、本表經雙方簽署後，填妥之擬鎖單價於約定期間適用於同規格、同條件追加，含工料、運送、稅費及保固，例外費用另列＿＿＿＿。原約減作的扣回方式＿＿＿＿。未定單價項目另行議定。','三、簽署本表只確認計量與單價條件。每次追加須另列範圍、數量、價金、工期及偏離鎖價原因，施作前雙方另簽變更單。已簽項依所附文件核對。差額僅供複核，付款依主約及已簽變更辦理。','附件及變更單索引＿＿＿＿\n甲方簽章＿＿＿＿　乙方簽章＿＿＿＿\n日期＿＿年＿＿月＿＿日'].join('\n\n')
+}
+say('note',stale?'請核對手改全文與目前工項是否一致。':'')
+}
+function changed(){dirty=true;if(manual)stale=true;say('msg','');render()}
+function init(data){
+if(dirty&&!confirm('取代目前尚未儲存的進度？'))return;
+rows=[];$('rows').replaceChildren();data.rows.forEach(add);
+demo=data.demo;manual=data.manual;stale=data.stale;dirty=false;
+$('terms').value=data.terms||'';say('msg','');render()
+}
+$('add').onclick=()=>{if(rows.length>=50)return alert('每份最多 50 項。');add();changed();rows.at(-1).inputs[0].focus()};
+$('demo').onclick=()=>init({rows:samples,demo:true,manual:false,stale:false});
+$('blank').onclick=()=>init({rows:[empty],demo:false,manual:false,stale:false});
+$('terms').oninput=()=>{dirty=manual=true;say('msg','')};
+$('generate').onclick=()=>{if(manual&&!confirm('以目前工項覆蓋手動編輯的文字？'))return;manual=stale=false;changed()};
+function save(name,data){
+const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('save').onclick=()=>{
+save('工程量進度.json',JSON.stringify({version:'qty1',rows:rows.map(read),demo,manual,stale,terms:$('terms').value}));say('msg','已要求下載，請確認檔案已保存。')
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+const f=$('file').files[0];if(!f)return;$('file').value='';
+try{
+if(f.size>900000)throw Error();
+const d=JSON.parse(await f.text());
+if(d.stale&&!d.manual||d.version!=='qty1'||!Array.isArray(d.rows)||!d.rows.length||d.rows.length>50||![d.manual,d.demo,d.stale].every(x=>typeof x==='boolean')||typeof d.terms!=='string'||d.terms.length>120000||!d.rows.every(v=>Array.isArray(v)&&[12,13].includes(v.length)&&v.every((x,i)=>i===12?['keep','skip','later'].includes(x):i>=10?typeof x==='boolean':typeof x==='string'&&x.length<=([150,20,20,20,20,20,240,20,20,200][i])&&!/[\r\n]/.test(x))))throw Error();
+if(d.manual)d.stale=true;init(d)
+}catch{say('msg','檔案格式有誤，請選擇本頁儲存的 JSON 進度。')}
+};
+function ready(){if(!$('terms').value.trim()){say('note','請先填寫附件。');return false}return !stale||confirm('仍使用手改文字？')}
+window.onbeforeprint=()=>say('paper',$('terms').value);
+$('print').onclick=()=>{if(ready()){window.onbeforeprint();window.print()}};
+$('download').onclick=()=>{if(ready())save('工程量與追加單價附件.txt','\uFEFF'+$('terms').value)};
+$('demo').onclick()
+})();
+</script></body></html>

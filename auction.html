@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d3449">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://baoqi-consumer-quotes.areios-chang.workers.dev; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>工程透視｜多家密封詢價</title>
+<style>
+:root{--deep:#1d3449;--accent:#ad541f;--light:#ffd39f;--edge:#d4dce0;--sub:#516577;--tint:#f9eee5}
+*{box-sizing:border-box}
+body{background:#f5f5f2;color:var(--deep);margin:0;font:15px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(940px,94%);margin:auto}
+header,footer,.row,.brand{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--edge)}
+a{color:var(--accent);text-underline-offset:4px}
+header a{text-decoration:none;font-weight:700}
+.brand{font-size:20px;color:var(--deep)}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--deep)}
+.mark:before{content:'';background:var(--light);width:20px;height:18px;clip-path:polygon(0 47%,50% 0,100% 47%,100% 100%,65% 100%,65% 62%,35% 62%,35% 100%,0 100%)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.04em;line-height:1.35;margin:24px 0 6px}
+h2{font-size:19px}
+small,.note,footer,.meta{font-size:13px;color:var(--sub)}
+.layout,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.layout,section+section{margin-top:16px}
+.pair{gap:10px}
+section,article{display:grid;gap:12px;min-width:0}
+section{border:1px solid var(--edge);border-radius:18px;background:white;padding:20px}
+label{font-weight:600;font-size:14px;min-width:0}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:10px;padding:9px 11px;min-height:44px;background:white}
+input,select,textarea{display:block;width:100%;font-size:16px;margin-top:4px;min-width:0;font-weight:400}
+textarea{resize:vertical}
+.check{display:flex;gap:9px;align-items:flex-start}
+input[type=checkbox]{accent-color:var(--accent);width:19px;height:19px;min-height:0;margin:2px 0 0;flex-shrink:0}
+button{font-weight:650;color:var(--accent);cursor:pointer;font-size:14px}
+button:hover{background:var(--tint)}
+.primary{background:var(--accent);border-color:var(--accent);color:white}
+.primary:hover{background:var(--deep)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.hero{background:var(--deep);color:white;border:0}
+.hero h2,.hero b{color:var(--light)}
+.hero b{display:block;font-size:clamp(19px,2.3vw,28px);overflow-wrap:anywhere;line-height:1.35;margin:4px 0}
+.hero small{color:#ffffffd9}
+.hero .pair>div{padding:12px;border-radius:12px;background:#ffffff0d}
+.box,.msg{background:var(--tint);padding:12px;border-radius:10px;font-size:14px;overflow-wrap:anywhere}
+.msg:empty,[hidden]{display:none}
+article{gap:5px;padding-top:14px;margin-top:14px;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+article .row{justify-content:start}
+article button{padding:6px 12px}
+summary{cursor:pointer;color:var(--accent);font-weight:700}
+details[open] summary{margin-bottom:12px}
+footer{padding:22px 0 34px}
+@media(max-width:780px){.layout{grid-template-columns:minmax(0,1fr)}main,header,footer{max-width:620px}section{padding:16px}header{padding:12px 0}.stack{display:contents}.hero{grid-row:2}section+section{margin-top:0}}
+@media(max-width:380px){.pair{grid-template-columns:minmax(0,1fr)}.hero .pair{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .pair>div{padding:8px}}
+.wrap{max-width:940px}.hero p{white-space:pre-wrap;overflow-wrap:anywhere}label{display:block}
+section{margin-top:16px}.intro{margin-top:16px}h1{margin:0;font-size:clamp(24px,3.2vw,34px)}
+ol{margin:0;padding-left:22px}li+li{margin-top:10px}.warn{background:#fff1d8;color:#714216}.risk{color:#9b361d}.touch{padding:5px 12px}.wide{width:100%}.label{display:inline-flex;background:var(--tint);color:var(--accent);padding:3px 9px;border-radius:8px;font-size:14px;font-weight:700}
+#status{position:sticky;top:6px;z-index:1;margin-top:10px;box-shadow:0 2px 12px #0001;font-weight:600;border:1px solid var(--edge)}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article{border:1px solid var(--edge);margin-top:0;padding:14px;border-radius:13px;align-content:start;gap:9px}article p,#mine{white-space:pre-wrap;overflow-wrap:anywhere}article strong,#best,#lead{font-size:22px}
+#cards article .row{justify-content:space-between}
+#best,#lead{display:block;overflow-wrap:anywhere;font-weight:800;margin-top:5px;line-height:1.35}
+#mine{background:var(--tint);padding:14px;border-radius:10px}
+#session #access{background:white;border:1px solid var(--edge);border-radius:16px;padding:15px;margin-top:14px}
+#session section{margin-top:14px}
+#copyBox{scroll-margin-top:100px}
+#file .primary{border-radius:10px;padding:10px;text-align:center;text-decoration:none}
+#expiry{display:block;margin-top:6px}
+#scope,#note{line-height:1.55}
+@media(max-width:650px){#cards{grid-template-columns:minmax(0,1fr)}.layout{gap:0}.layout section{margin-top:0}.layout section+section{margin-top:12px}article{padding:12px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>工程透視</a><a href="./index.html">回工程試算 →</a></header>
+<main>
+<noscript>請啟用 JavaScript 以開啟線上詢價。</noscript>
+<div class="msg" role="status" id="status" aria-live="polite"></div>
+<section id="file" hidden>
+<h1>使用線上詢價</h1>
+<p>這個功能需要連線。請開啟 HTTPS 版，其他離線工具可照常使用。</p>
+<a class="primary" id="online" rel="noreferrer">開啟線上版 →</a>
+</section>
+<div id="start" hidden>
+<section class="hero">
+<h1>同一份需求，分開問各家</h1>
+<p>邀請 2 至 8 家廠商各自報出完整總價。只有買方看得到全部報價，每家只能看到自己的回覆。</p>
+</section>
+<div class="layout">
+<section style="margin-top:0">
+<h2>建立密封詢價</h2>
+<label>工項、數量、規格與交付條件<textarea id="scope" rows="5" maxlength="400" placeholder="例　指定型號地磚 20 平方公尺，一樓，含拆除、搬運、復原與清運，保固一年。" autocomplete="off"></textarea></label>
+<p class="note">5 至 400 字。只寫工程需求和大致地區。 不要輸入姓名、電話、地址、帳號、病歷、他人報價或其他可識別資料。</p>
+<div class="pair">
+<label>邀請家數<select id="count"><option value="2">2 家</option><option value="3" selected>3 家</option><option value="4">4 家</option><option value="5">5 家</option><option value="6">6 家</option><option value="7">7 家</option><option value="8">8 家</option></select></label>
+<label>收件時間<select id="hours"><option value="24">24 小時</option><option value="48" selected>48 小時</option><option value="72">72 小時</option><option value="168">7 天</option></select></label>
+</div>
+<button class="primary" id="create">建立線上詢價室</button>
+<p class="note">按下建立後，需求會送至線上服務，所有受邀者可讀取。此處不接受藥品詢價，不會下單、成交或付款。</p>
+</section>
+<section>
+<h2>如何進行</h2>
+<ol><li>先把自己的管理連結存好。每家只私下傳送一條不同的邀請連結，請勿公開貼出。</li><li>回到本頁更新報價，向對方核實條件與費用後再勾選。未核實低價只作詢價線索。</li><li>收到至少兩份報價後可開第二輪。已有報價只能下修，不改就沿用原價。可直接結束，不必發包。</li></ol>
+<p class="box">服務不代為聯絡或公布價格。拿到連結的人都能使用該身分操作，連結可能留在瀏覽紀錄中。本頁不另存連結。原訂截止時間過後 24 小時，詢價室失效。</p>
+</section>
+</div>
+</div>
+<div id="session" hidden>
+<section class="hero" id="overview" hidden>
+<div class="row"><h1 id="role"></h1><span class="label" id="round"></span></div>
+<p id="request"></p>
+<div><b id="until"></b><small id="expiry"></small></div>
+</section>
+<div id="access">
+<div class="row">
+<button class="primary" id="refresh">更新報價</button>
+<button id="own" hidden>複製我的專屬連結</button>
+<a href="./auction.html" id="leave">回到新詢價</a>
+</div>
+<p class="note" id="private">連結就是操作權限，請私下保留。需手動更新以取得最新報價。</p>
+<div id="copyBox" hidden>
+<label><span id="copyTitle"></span><textarea id="linkText" readonly rows="3" spellcheck="false" autocomplete="off"></textarea></label>
+<button class="touch" id="hideLink">隱藏連結</button>
+</div>
+</div>
+<div id="buyer" hidden>
+<section>
+<h2>比對完整報價</h2>
+<div class="pair">
+<div class="box">買方已核對最低<strong id="best">—</strong></div>
+<div class="box warn">待核實最低線索<strong id="lead">—</strong></div>
+</div>
+<p id="guidance"></p>
+<p class="note">先確認工料、施工範圍、搬運清運、稅費、工期與保固。已核對的報價依含費總額由低到高排列。最低價不代表已接受、已成交或確實可履約。</p>
+</section>
+<section>
+<h2>各家專屬邀請與回覆</h2>
+<p id="invites">把下方的邀請連結各傳給一家，保留代號對照。請勿把本頁網址傳給業者。</p>
+<div id="cards"></div>
+</section>
+<section>
+<h2>管理詢價</h2>
+<div class="row">
+<button class="primary" id="second">開啟第二輪</button>
+<button id="close">停止收件</button>
+<button class="risk" id="delete">刪除詢價室</button>
+</div>
+<p class="note">須先收到至少兩份報價，第二輪沿用原截止時間。請自行通知各家回到原連結查看，不轉傳任何其他業者的報價。停止收件不會選出得標者，刪除後所有連結失效。</p>
+</section>
+</div>
+<div id="seller" hidden>
+<section>
+<h2>你的回覆</h2>
+<div id="mine"></div>
+<p class="note">只有你和買方能在各自的連結中看到本筆內容。報價不構成訂單。若不符合需求，可不報價。</p>
+</section>
+<section id="editor">
+<h2 id="bidTitle">提供完整報價</h2>
+<p class="box" id="bidHelp"></p>
+<label>含稅及必要費用總價（新台幣元）<input type="number" min="1" step="1" max="999999999" inputmode="numeric" id="price" placeholder="填入完整整數總額" autocomplete="off"></label>
+<label>適用條件與限制<textarea id="note" rows="4" maxlength="180" placeholder="列明工料規格、費用範圍、工期、保固與報價有效期。" autocomplete="off"></textarea></label>
+<p class="note">1 至 180 字。只填本次報價條件。請勿填藥品、個資、聯絡資訊或其他業者的報價。送出後買方可以閱讀。</p>
+<div class="row">
+<button class="primary" id="bid">送出報價</button>
+<button class="risk" id="withdraw">撤回報價</button>
+</div>
+<p class="note">撤回會清除目前報價。每輪更新或撤回後重報都只能低於先前最低總價，不改價就不必操作。</p>
+</section>
+</div>
+</div>
+</main>
+<footer><span>寶淇智慧科技　·　工程透視　·　線上密封詢價</span><a href="https://github.com/baoqi-smart/renovation-estimate-tw/tree/main/quotes" target="_blank" rel="noopener noreferrer">AGPL-3.0-only　詢價原始碼 ↗</a></footer>
+<script>
+(()=>{
+'use strict';
+const kind='build',endpoint='https://baoqi-consumer-quotes.areios-chang.workers.dev/',host='https://baoqi-smart.github.io/renovation-estimate-tw/auction.html';
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),tx=(id,t)=>$(id).textContent=t,show=(id,b)=>$(id).hidden=!b;
+const money=n=>'NT$'+n.toLocaleString('zh-TW'),clock=n=>new Date(n).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+const label=i=>'第 '+(i+1)+' 家';
+let auth=null,view=null,busy=false,epoch=0,controller;
+const token=k=>typeof k==='string'&&k.length>0&&k.length<512&&!/\s/.test(k);
+function status(s,error=false){tx('status',s);$('status').classList.toggle('warn',error)}
+function buildLink(room,key){
+ const url=new URL(location.href);
+ url.search='';url.hash=new URLSearchParams({room,key}).toString();return url.href;
+}
+function hideLink(){show('copyBox',false);$('linkText').value=''}
+async function copy(key,name){
+ hideLink();
+ const link=buildLink(auth.room,key),n=epoch;
+ try{
+  await navigator.clipboard.writeText(link);
+  if(n===epoch)status('已複製'+name+'。'+(key===auth.key?'只供自己保管，請勿轉傳。':'請僅私下傳給這一家。'));
+ }catch{
+  if(n!==epoch)return;
+  tx('copyTitle',name+'，請手動複製');$('linkText').value=link;show('copyBox',true);$('linkText').focus();$('linkText').select();
+  status('請手動複製'+name+'，完成後隱藏連結。');
+ }
+}
+function checkText(s,min,max){
+ if(s.length<min||s.length>max)throw Error('請輸入 '+min+' 至 '+max+' 字。');
+ if(/[@＠]|https?:|(?:\d[\s()－-]*){9,}|[a-zA-Z][12]\d{8}|(?:路|街|巷|弄)\S{0,10}號|[\u202a-\u202e\u2066-\u2069]/u.test(s.normalize('NFKC')))throw Error('請先移除個人聯絡資訊、地址、識別碼或網址。');
+ if(/處方藥|成藥|藥品|處方箋|指示藥|管制藥/.test(s))throw Error('此服務不供藥品詢價。');
+ return s;
+}
+function decorate(el,tag,text,cls=''){
+ const x=document.createElement(tag);x.textContent=text;x.className=cls;el.append(x);return x;
+}
+function button(el,id,name,fn,primary=false){
+ const x=decorate(el,'button',name,primary?'primary':'');x.id=id;x.onclick=fn;return x;
+}
+function buyer(d,closed){
+ const all=d.slots.map((s,i)=>({...s,i})),cmp=(a,b)=>a.offer.price-b.offer.price||a.i-b.i;
+ const ready=all.filter(s=>s.offer?.ok).sort(cmp),pending=all.filter(s=>s.offer&&!s.offer.ok).sort(cmp);
+ const describe=r=>r?money(r.offer.price)+' · '+label(r.i):'尚無報價';
+ tx('best',describe(ready[0]));tx('lead',describe(pending[0]));
+ tx('guidance',closed?'收件已結束。可繼續核對既有報價或選擇不發包。':pending.length?'可詢問待核實的業者能否依原範圍完整供應，請對方列出例外與費用。核對前先不承諾成交。':ready.length?'可以再向各家詢問原條件下的更低完整總價，也可不發包。':'邀請各家獨立報價後，按「更新報價」查看。');
+ show('second',!closed&&d.round===1);show('close',!closed);show('invites',!closed);
+ $('cards').replaceChildren();
+ for(const s of [...ready,...pending,...all.filter(s=>!s.offer)]){
+  const card=decorate($('cards'),'article',''),o=s.offer;
+  const head=decorate(card,'div','','row');decorate(head,'b',label(s.i));
+  decorate(head,'span',o?(o.ok?'已核對':'待核實'):'未報價','label'+(o&&!o.ok?' warn':''));
+  if(o){
+   decorate(card,'strong',money(o.price));
+   decorate(card,'p',o.note);
+   decorate(card,'small','第 '+o.round+' 輪 · '+clock(o.updated));
+   button(card,'check'+s.i,o.ok?'取消核對':'已核對條件與總價',()=>run('check',{index:s.i,ok:!o.ok,updated:o.updated}),!o.ok);
+  }
+  if(!closed)button(card,'slot'+s.i,'複製'+label(s.i)+'邀請連結',()=>copy(s.key,label(s.i)+'邀請連結'));
+ }
+}
+function seller(d,closed){
+ const o=d.offer;
+ tx('mine',o?money(o.price)+'　·　第 '+o.round+' 輪\n'+o.note+'\n更新於 '+clock(o.updated):'尚未送出報價。');
+ show('editor',!closed);show('withdraw',!!o);
+ tx('bidTitle',o?'更新報價':'提供完整報價');
+ tx('bidHelp',o?'更新總價須低於 '+money(o.price)+'，不提交就保留目前報價。':'須按原需求報出可履行的完整總額，包含稅、施工及約定的搬運清運等費用。無法確認的費用請先向買方問清楚。');
+}
+function render(d){
+ const owner=d.role==='buyer',closed=d.closed||d.deadline<=Date.now();
+ if(!Number.isFinite(d.deadline)||(!owner&&d.role!=='seller')||(owner&&!Array.isArray(d.slots)))throw Error('讀取失敗，請再更新一次。');
+ view=d;show('session',true);show('overview',true);show('own',true);show('start',false);
+ show('buyer',owner);show('seller',!owner);
+ tx('role',owner?'買方管理室':'受邀報價 · '+label(d.index));
+ tx('round','第 '+d.round+' 輪 · '+(closed?'已停止收件':'收件中'));
+ tx('request',d.scope);tx('until','原訂截止　'+clock(d.deadline));
+ tx('expiry','台灣時間　·　詢價室於 '+clock(d.deadline+86400000)+' 失效');
+ tx('own',owner?'複製我的管理連結':'複製我的報價連結');
+ tx('private',owner?'請先私下保存管理連結，切勿交給業者。每家只傳下方專屬邀請。':'請勿轉傳自己的連結。按「更新報價」查看輪次及狀態。');
+ if(owner)buyer(d,closed);else seller(d,closed);
+}
+async function post(body,signal){
+ let res,data;
+ try{
+  res=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,...body})});
+  data=await res.json();
+ }catch{throw Error('無法確認結果，請檢查連線。若已送出操作，先更新報價核對。')}
+ if(!res.ok||data?.error)throw Error(String(data?.error||'請確認專屬連結與截止時間，或稍後再更新。').slice(0,240));
+ return data;
+}
+function lock(flag){
+ busy=flag;
+ document.querySelectorAll('button').forEach(b=>b.disabled=flag);
+ $('scope').readOnly=$('price').readOnly=$('note').readOnly=flag;
+}
+async function run(action,extra={}){
+ if(busy)return;
+ const n=epoch;controller=new AbortController();
+ const ctrl=controller,timer=setTimeout(()=>ctrl.abort(),20000);
+ hideLink();lock(true);status('正在更新…');
+ try{
+  let data=await post({action,...(action==='create'?{}:auth),...extra},ctrl.signal);
+  if(n!==epoch)return;
+  if(action==='create'){
+   if(!token(data.room)||!token(data.key))throw Error('未取得有效的管理連結。');
+   auth={room:data.room,key:data.key};
+   history.replaceState(null,'',buildLink(auth.room,auth.key));
+   show('start',false);show('session',true);show('own',true);tx('own','複製我的管理連結');
+   data=await post({action:'read',...auth},ctrl.signal);
+   if(n!==epoch)return;
+  }
+  if(data.deleted){
+   history.replaceState(null,'',location.pathname);
+   init();status('詢價室已刪除。');return;
+  }
+  render(data);
+  if(action==='bid'||action==='withdraw')$('price').value=$('note').value='';
+  status(({create:'詢價室已建立，請先私下保存管理連結。',bid:'已送出報價。',withdraw:'已撤回報價。',check:'已更新核對狀態。',second:'已開啟第二輪，截止時間不變。',close:'已停止收件。'})[action]||'已更新報價與狀態。');
+ }catch(err){
+  if(n===epoch)status(err.message||'更新失敗。',true);
+ }finally{
+  clearTimeout(timer);if(n===epoch)lock(false);
+ }
+}
+$('own').onclick=()=>copy(auth.key,view?.role==='seller'?'自己的報價連結':'自己的管理連結');
+$('refresh').onclick=()=>run('read');
+$('hideLink').onclick=hideLink;
+$('create').onclick=()=>{
+ try{run('create',{scope:checkText(v('scope'),5,400),count:Number(v('count')),hours:Number(v('hours'))})}
+ catch(e){status(e.message,true)}
+};
+$('bid').onclick=()=>{
+ try{
+  const price=Number(v('price'));
+  if(!Number.isInteger(price)||price<1||price>999999999)throw Error('請填入 1 至 999,999,999 元的整數總價。');
+  if(view.offer&&price>=view.offer.price)throw Error('更新只接受低於目前報價的總額。');
+  run('bid',{price,note:checkText(v('note'),1,180)});
+ }catch(e){status(e.message,true)}
+};
+for(const [action,text] of Object.entries({second:'開啟第二輪？原有報價保留，截止時間不變。',withdraw:'確定撤回並清除這筆報價？若再報價須低於先前最低總價。',close:'確定提前停止收件？停止後不能再收新報價。',delete:'刪除整個詢價室與所有報價？所有連結將失效，無法復原。'})){
+ $(action).onclick=()=>{if(confirm(text))run(action)};
+}
+function init(){
+ epoch++;controller?.abort();lock(false);auth=view=null;hideLink();status('');
+ for(const el of ['overview','buyer','seller','session','file','start','own'])show(el,false);
+ for(const el of ['scope','price','note'])$(el).value='';
+ for(const el of ['cards','request','mine','best','lead'])tx(el,'');
+ const q=new URLSearchParams(location.hash.slice(1)),room=q.get('room'),key=q.get('key'),draft=q.get('draft');
+ if(location.protocol==='file:'){
+  $('online').href=host+location.hash;show('file',true);return;
+ }
+ if(q.has('room')||q.has('key')){
+  if(!token(room)||!token(key)){status('連結不完整，請重新開啟完整專屬連結。',true);show('start',true);return}
+  auth={room,key};show('session',true);run('read');
+ }else{
+  show('start',true);
+  if(draft){
+   $('scope').value=draft;
+   status('已帶入草稿，請先核對並移除個資與價格。建立前不會送出。');
+   history.replaceState(null,'',location.pathname);
+  }
+ }
+}
+window.addEventListener('hashchange',init);
+window.addEventListener('pageshow',e=>{if(e.persisted)init()});
+init();
+})();
+</script>
+</body></html>

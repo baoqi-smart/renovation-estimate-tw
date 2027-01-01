@@ -15,11 +15,11 @@
     element(row,'span',label);
     element(row,'strong',value);
   }
-  function compare(input,qty) {
+  function compare(input,qty,confirmed=true) {
     const sources=new Map();
     if(!Array.isArray(input))return [];
     for(const row of input){
-      if(!row||row.confirmed!==true||typeof row.alias!=='string'||!row.alias.trim()||
+      if(!row||row.confirmed!==confirmed||typeof row.alias!=='string'||!row.alias.trim()||
         !valid(row.price)||row.price===0||!valid(row.extra))continue;
       if(row.qty!==1)continue;
       const total=c(row.price)+c(row.extra);
@@ -47,9 +47,20 @@
     const parent=document.createElement('div');parent.setAttribute('data-ignore','');
     el.replaceChildren(parent);
     const caution=typeof ctx.caution==='string'?ctx.caution.trim():'';
+    const q=1;
+    if(Number.isSafeInteger(q)&&q>0&&q<1e8){
+      const low=compare(ctx.offers,q,false)[0],sure=compare(ctx.offers,q)[0];
+      if(low!==undefined){
+        const cap=Math.min(low,sure??Infinity,valid(ctx.base)&&ctx.base>0?c(ctx.base):Infinity);
+        const lead=element(parent,'div','','tile');
+        element(lead,'strong','待核最低線索 '+money(low));
+        element(lead,'p','可拿來開價。規格、費用或有效性未確認，不代表現貨成交價。');
+        script(lead,'您好，維持原工法、用料、產地與保固，僅做必要工項，我的目標是含所有費用 '+money(cap)+' 以內。能否按這個條件報價？超過就先不下單。');
+      }
+    }
     if(caution){
       const warning=element(parent,'div','','error');
-      element(warning,'strong','先確認範圍，暫緩議價或簽約');
+      element(warning,'strong','先詢價，範圍未確認先不簽');
       element(warning,'p',caution).style.overflowWrap='anywhere';
       script(parent,'您好，想先確認這份報價涵蓋的工項。請補列材料型號、數量、工法、未含項目、稅金和保固範圍，再提供包含必要費用的總額。謝謝。');
       return;
@@ -69,20 +80,19 @@
     const mid=Math.floor(n/2);
     const median=n%2?totals[mid]:totals[mid-1]+Math.round((totals[mid]-totals[mid-1])/2);
     pair(parent,'最低可比總額（'+n+' 家）',money(best));
-    if(n>1)pair(parent,'可比總額中位數',money(median));
+    if(n>1)pair(parent,'中位數（僅供統計）',money(median));
     let ask;
     if(gap>0){
       const pct=100*gap/base;
       pair(parent,'可爭取的價差',money(gap)+'（'+(pct<0.01?'低於 0.01':pct.toLocaleString('zh-TW',{maximumFractionDigits:2}))+'%）');
-      element(parent,'p','先請對方比照 '+money(best)+'。'+(median>best&&median<base?
-        '若無法跟價，可用中位數 '+money(median)+' 再談，與原價差 '+money(base-median)+'。':
-        '若無法跟價，可請對方拆列費用並說明差異，保留原規格與保固。'),'spaced');
+      element(parent,'p','請對方比照 '+money(best)+'。這是同範圍的議價上限。若對方不接受，簽約前可以換廠商或先不簽，材料、工法與保固都要保留。','spaced');
       ask='您好，相同施工範圍下，能否將包含必要費用的總價調整為 '+money(best)+'？希望保留原有材料、工法及保固。若有差異，麻煩列明項目和金額，謝謝。';
     }else{
       element(parent,'p',gap===0?'目前與最低可比價相同。':'目前已比最低可比價低 '+money(-gap)+'。','spaced');
       element(parent,'p','目前沒有更低報價支持進一步折讓，可優先核對驗收、保固與追加計價方式。','hint');
       ask='您好，請協助確認此總價內的工料範圍、驗收條件、保固期限與追加減計價方式。謝謝。';
     }
+    element(parent,'p','條件不合適，就先不簽。已簽約者請依契約辦理變更。','hint');
     element(parent,'p','價差依輸入的報價試算，無法據此認定業者毛利或保證折讓。','hint');
     script(parent,ask);
   };

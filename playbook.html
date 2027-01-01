@@ -1,0 +1,183 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d3449">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>工程透視｜裝修促銷情境防堵</title>
+<style>
+*{box-sizing:border-box}body{--ink:#1d3449;--warm:#ad541f;--sub:#506476;--line:#d5dfe4;margin:0;background:#f5f5f2;color:var(--ink);font:15px/1.65 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:0 24px 28px}header,.row,footer,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row,footer{justify-content:space-between}header{min-height:72px;border-bottom:1px solid var(--line)}a{color:var(--warm);text-underline-offset:3px}
+.brand{font-size:21px;font-weight:bold;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+i{display:grid;place-items:center;background:var(--ink);border-radius:10px;width:34px;height:34px}i:before{content:'';background:#ffc187;width:21px;height:18px;clip-path:polygon(0 48%,50% 0,100% 48%,100% 100%,64% 100%,64% 63%,36% 63%,36% 100%,0 100%)}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3.5vw,35px);line-height:1.4;margin:22px 0 6px}h2{font-size:19px}p,footer,small{color:var(--sub);font-size:14px}.badge{background:#fae7d4;color:#884212;padding:4px 9px;font-size:13px;font-weight:650;border-radius:8px}
+button,select,input,textarea{font:inherit;color:var(--ink);background:white;border:1px solid #c5d2db;border-radius:9px;min-width:0}
+button{cursor:pointer;min-height:42px;font-size:14px;font-weight:620;padding:8px 13px}button:hover{background:#fff0e2}.main{background:var(--warm);border-color:var(--warm);color:white}.main:hover{background:#853e12}
+:focus-visible{outline:3px solid #dd9056;outline-offset:2px}
+label{color:var(--sub);font-size:14px;min-width:0;font-weight:550}select,input,textarea{display:block;font-size:16px;width:100%;margin-top:4px;min-height:44px;padding:8px;line-height:1.5}
+textarea{resize:vertical;margin:9px 0}.choose{margin:17px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:end}.choose label{flex:1;min-width:min(100%,300px)}select{font-weight:bold}
+.layout,.fields{display:grid;gap:15px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:11px 0;align-items:end}
+section{padding:19px 21px;background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:15px;overflow-wrap:anywhere}
+#fact{margin:10px 0 6px}.tip{background:#f1f5f7;border-radius:9px;padding:11px 13px;font-size:14px;margin-top:10px}#refs{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:14px}
+#checks label{display:flex;align-items:flex-start;gap:9px;margin:10px 0;color:var(--ink)}
+input[type=checkbox]{width:19px;height:19px;min-height:0;flex:none;accent-color:var(--warm);margin:2px 0 0}
+.hero{background:var(--ink);color:white;border:0}.hero small,.hero b{color:#ffc187}.hero b{font-size:19px}.hero h2{font-size:clamp(21px,2.5vw,27px);margin:6px 0;line-height:1.45}.hero p{color:#e0ebf3}
+.rule{border-top:1px solid #ffffff42;margin-top:13px;padding-top:9px}#result{margin-top:9px}#copied{font-size:14px;color:var(--sub)}footer{border-top:1px solid var(--line);padding-top:15px;font-size:13px}
+@media(max-width:760px){main{padding:0 13px 20px}header{min-height:60px}.brand{font-size:18px}.layout{display:flex;flex-direction:column;gap:0}.layout>div{display:contents}section{width:100%;padding:15px;margin-bottom:12px}.hero{order:1}#intro{order:0}#edit{order:2}#review{order:3}#out{order:4}.choose label{flex-basis:100%}.choose{margin:10px 0 13px}h1{margin-top:17px}button{padding:7px 10px}.fields{gap:9px}label{font-size:13px}}
+@media print{button,.choose,header,footer{display:none}section{break-inside:avoid}.hero{background:white;color:black}.hero p,.hero b,.hero small{color:inherit}.layout{display:block}}
+</style>
+<body><main>
+<header><a class="brand" href="./index.html"><i aria-hidden="true"></i>工程透視</a><a href="./basket.html">整包與拆買比價</a></header>
+<h1>裝修促銷情境防堵</h1>
+<p>簽下一張單之前，算清楚留在原家、補差額或改找別家，從今天起各要付多少。</p>
+<div class="choose">
+<label>選擇要核對的條件<select id="scenario">
+<optgroup label="台灣公開收費條件">
+<option>01　丈量繪圖費抵設計費</option><option>02　設計費抵工程款</option><option>03　最低計價坪數</option><option>04　客製升級補差額</option><option>05　保固與到府維修</option>
+</optgroup>
+<optgroup label="未來假設演練">
+<option>06　分包進場與保護費</option><option>07　首購優惠綁維護月費</option>
+</optgroup>
+</select></label>
+<button id="demo">載入範例</button><button class="main" id="blank">改用我的金額</button>
+</div>
+<div class="layout">
+<div>
+<section id="intro"><div class="row"><h2 id="title"></h2><span class="badge" id="kind"></span></div>
+<p id="fact"></p><div id="refs"></div><div class="tip" id="step"></div>
+</section>
+<section id="edit"><div class="row"><h2>比較後續支出</h2><span class="badge" id="mode"></span></div>
+<div class="fields">
+<label><span id="la"></span><input id="a" inputmode="decimal" maxlength="14"></label>
+<label><span id="lx"></span><input id="x" inputmode="decimal" maxlength="14"></label>
+<label><span id="ly"></span><input id="y" inputmode="decimal" maxlength="14"></label>
+<label>別家同條件含稅總價<input id="b" inputmode="decimal" maxlength="14"></label>
+<label>轉換額外成本合計<input id="switch" inputmode="decimal" maxlength="14"></label>
+<label>自願多付上限<input id="limit" inputmode="decimal" maxlength="14"></label>
+</div>
+<p id="how"></p><p class="tip">填新台幣，未知留空，確定無費用才填 0。轉換成本可含重繪、拆裝、運送與依約結清費，已含的不要重算。兩案共同且無法退回的已付款不再加入。</p>
+</section>
+<section id="review"><div class="row"><h2>付款或換家前核對</h2><span id="count" class="badge"></span></div>
+<div id="checks"></div><p>調整價格後請重新確認。已簽部分依約處理，先協商變更或結清，保留付款證明。</p><a href="#compare">查看試算結果</a></section>
+</div>
+<div>
+<section id="compare" class="hero" aria-live="polite">
+<small id="status"></small><h2 id="delta"></h2><p id="formula"></p>
+<div class="rule"><div class="row"><span>原家後續支出</span><b id="stay"></b></div><div class="row"><span>換家含轉換成本</span><b id="other"></b></div></div>
+<p id="result"></p></section>
+<section id="out"><h2>向原家要求拆價</h2><p>可編輯，修改條件後會重新產生。文字不帶入別家的報價。</p>
+<textarea id="ask" aria-label="詢價文字" rows="8"></textarea>
+<div class="tools"><button class="main" id="copy">複製提問</button><span id="copied" role="status"></span></div>
+<p class="tip">要換家時，把相同的規格、工法、數量及保固要求交給另一家獨立報價。只拿到口頭價格時，先要求書面確認。</p></section>
+</div>
+</div>
+<section><h2>核對原約與替代方案</h2>
+<p>公開頁面只用來示範收費方式。試算數字均為虛構或自行輸入，與來源業者無關。未來演練是條件假設，未指稱任何業者採用。</p>
+<div class="tools"><a href="./basket.html">比較整包與拆買</a><a href="./quantities.html">核對數量及追加</a><a href="./origin.html">查驗換料與扣回</a><a href="https://www.moi.gov.tw/cl.aspx?n=81" target="_blank" rel="noopener noreferrer">內政部契約範本</a></div>
+</section>
+<footer><span>寶淇智慧科技 · 本機試算，不儲存或傳送輸入資料</span><a href="https://github.com/baoqi-smart/renovation-estimate-tw" rel="noopener noreferrer">AGPL-3.0-only · 原始碼 ↗</a></footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),show=(id,t)=>$(id).textContent=t;
+const sources=[
+['沐果｜服務流程與收費','https://www.muguo.com.tw/service/'],
+['安璟｜服務流程','https://www.anjingdesign.com/paper/other_page.php?id=132'],
+['法藝｜服務流程','https://fayistudio.com/service'],
+['雅居｜常見問題','https://www.yaju.com.tw/faq.php?lang=tw&tb=1'],
+['歐必斯｜保固與維修','https://www.obis.com.tw/pages/warranty']
+];
+const cases=[
+['這筆丈量費能抵哪一筆？','沐果的流程列出丈量繪圖費，簽設計合約後可全額抵扣設計費。',[0],
+'列出丈量成果、折抵期限與不簽約時的費用，確認圖面能否交其他工班使用。','設計費折抵前總額|已付丈量繪圖費|本次可抵金額',[90000,6000,6000,79000,3000,0],
+'核對丈量款收據及可抵金額','確認可帶走的圖面和使用範圍','請分列單次丈量、設計簽約後折抵及不續約時的圖面交付條件。'],
+['設計費能抵工程款嗎？','安璟列有簽約後部分抵工程款的方案。法藝則說明設計費不抵工程款。',[1,2],
+'先取得未折抵的完整工程報價，再確認折抵金額及可否另找工班。','工程折抵前總額|已付設計費|約定可抵工程款',[560000,50000,20000,525000,7000,0],
+'核對抵用上限、期限及發包條件','確認另聘工班的圖說權限和交接費','請提供設計與施工分開、合併發包兩種含稅價格，寫明抵扣和圖面授權。'],
+['小坪數要按幾坪付款？','沐果公告一般住宅有最低設計坪數，不足 15 坪時按 15 坪計費。',[0],
+'要求在平面圖標出計費區域，另詢局部設計固定總價。','設計費每坪|實際設計坪數|最低計價坪數',[5000,12,18,76000,2000,0],
+'已核對實際設計區與最低計價門檻','確認兩案圖面、修改次數與監工範圍','請在圖上標明計費區域，分列最低坪數和依實際範圍計算的局部方案。'],
+['升級費有扣除原配備嗎？','雅居說明廚具機型、尺寸與樣式等可透過補差額客製。',[3],
+'若只拿到淨補差額，先要求拆回原配、升級品及拆裝明細。另問保留原配的零追加方案。','原方案未付總價|升級整項含拆裝|原配約定扣回',[88000,32000,14000,99000,2000,0],
+'核對原配扣回、替品料號和性能','確認另購安裝、保固及復原責任','請列出不升級總價、原品扣回、升級品工料、拆裝及保固。若不升級是否仍能達到原約要求？'],
+['保固內外各要付多少？','歐必斯列明符合免費保固的必要車馬、人工及材料費，也列出保外另行估價的項目。',[4],
+'先用照片、批號和驗收日申請保固。確認第三方維修對剩餘保固的影響後再委修。','自付零件費|自付工資|自付到府及運費',[1600,1000,500,2300,500,0],
+'已核實保固起算、故障原因與自付額','已確認第三方維修後的保固與責任','請先書面判定保固範圍與依據，再分列零件、工資、檢測及到府費。未經同意請勿進行付費維修。'],
+['分包後是否重做保護？','假設整包方案改成多組工班分別進場，每次另計同額保護和搬運費。',[],
+'對照進場日期、樓層、保護區與拆除紀錄。必要重鋪仍有成本，請報共用保護的另一版本。','未含進場的總價|另計進場次數|每次保護及進場費',[300000,4,4000,304000,4000,0],
+'已核對工班、進場日期及保護面積','已分清共用項目與必須重做的工作','請按日期列出各工班進場、搬運、保護與復原費。能否共用保護、合併進場並報一個總額上限？'],
+['首購優惠綁多少期服務？','假設首購安裝享有優惠，但須另購固定期數的到府維護。',[],
+'用同一服務期間比較。先問不綁約價格、每期服務、到期續約及提前終止費。','優惠後安裝費|必付期數|每期服務費',[56000,36,900,77000,1000,0],
+'已核對必付期數、續約和取消條件','兩案維護年限、次數和耗材範圍一致','請同時報單次安裝和含維護方案的全期含稅總額，分列續約方式、耗材及解約條件。']
+];
+const fields=['a','x','y','b','switch','limit'],checks=[];
+let i=0,demo=true;const drafts=[];
+const money=n=>n===null?'待補':'NT$'+(n/100).toLocaleString('zh-TW',{maximumFractionDigits:2});
+function read(k,d=2){
+const s=$(k).value.trim();
+if(!/^\d{1,9}(\.\d+)?$/.test(s)||(s.split('.')[1]||'').length>d)return null;
+return Math.round(Number(s)*10**d)
+}
+function resetChecks(){checks.forEach(c=>c.checked=false)}
+function load(example){
+demo=example;const c=cases[i];
+show('title',c[0]);show('fact',c[1]);show('kind',i<5?'台灣公開條件':'未來假設演練');show('step',c[3]);
+$('refs').replaceChildren();
+for(const index of c[2]){const a=document.createElement('a');[a.textContent,a.href]=sources[index];a.target='_blank';a.rel='noopener noreferrer';$('refs').append(a)}
+c[4].split('|').forEach((t,j)=>show('l'+fields[j],t));
+fields.forEach((k,j)=>$(k).value=demo?c[5][j]:(drafts[i]?.[j]||''));
+$('blank').textContent=demo?'改用我的金額':'清空本情境';show('mode',demo?'虛構試算 · 非報價':'自行輸入');
+show('how',i<=1?'已付款只用來查核抵扣上限。若另有退款或未付餘款，請先向對方取得結算明細。':i===2?'坪數可填至小數第三位，按實際與最低坪數較大者計。':i===3?'請填折抵前的完整升級金額，避免從淨補差額再扣一次。':i===4?'只填保固核定後自行負擔的部分。':'次數及期數請填整數。');
+checks.length=0;$('checks').replaceChildren();
+for(const t of [c[6],c[7],'已取得兩家同規格、同範圍、仍有效的含稅書面報價','已確認可換家，轉換與結清費用都已列入']){
+const l=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.onchange=render;checks.push(box);l.append(box,t);$('checks').append(l)
+}
+render()
+}
+function render(){
+const a=read('a'),x=read('x',i===2?3:i>=5?0:2),y=read('y',i===2?3:2),b=read('b'),s=read('switch'),limit=read('limit');
+const count=checks.filter(c=>c.checked).length,ok=count===checks.length;
+let error='',stay=null,formula='';
+if([a,x,y].includes(null))error='先補齊原家三欄。金額最多兩位小數，限非負數。';
+else if(i<=1){
+if(y>Math.min(a,x))error='抵扣不可超過已付費用或本次應付總額。';
+else{stay=a-y;formula='折抵前總額 − 可抵金額，已付費不重加。'}
+}else if(i===2){
+if(!x||Math.max(x,y)>1e7)error='實際坪數須大於零，坪數上限一萬坪。';
+else{const fee=p=>Number((BigInt(a)*BigInt(p)+500n)/1000n);stay=fee(Math.max(x,y));formula='計價 '+Math.max(x,y)/1000+' 坪，較實坪計價多 '+money(stay-fee(x))+'。'}
+}else if(i===3){
+if(y>a)error='原配扣回超過未付總額，請先另行核對結算。';
+else{stay=a+x-y;formula='原方案加升級、扣回原配，淨'+(x>=y?'增加 ':'減少 ')+money(Math.abs(x-y))+'。'}
+}else if(i===4){stay=a+x+y;formula='自付零件、人工及到府費合計。'}
+else if(x>10000)error='次數或期數請填 0 至 10,000 的整數。';
+else{stay=a+x*y;formula='基礎金額 ＋ '+x+(i===5?' 次':' 期')+' × '+money(y)+'。'}
+const other=b===null||s===null?null:b+s;
+const diff=stay===null||other===null?null:stay-other;
+show('count',count+' / '+checks.length+' 項');show('stay',money(stay));show('other',money(other));
+show('status',demo?'虛構範例 · 僅作演練':ok?'已自行核對 · 後續支出':'條件待核對 · 試算');
+show('formula',error||formula);
+show('delta',diff===null?'價差待補':diff===0?'兩案同額':(diff>0?'留原家多付 ':'改找別家多付 ')+money(Math.abs(diff)));
+let hint=diff===null?'先確認兩案金額。沒有別家報價時，可先詢問同條件最低總額。':'';
+if(diff!==null){
+if(!ok)hint='先完成付款前核對。未核實的低價可拿來詢問，尚無法確認能以此成交。';
+else if(diff<=0)hint=diff===0?'比較工期、保固與責任窗口。':'原家後續支出較低，仍可要求更優惠的總額。';
+else if(limit===null)hint='填入願意為原家服務多付的上限，沒有就填 0。';
+else hint=diff<=limit?'價差在自訂上限內。可先要求比照較低總額，再決定是否為原家服務多付。':'價差超過自訂上限。請原家先降到 '+money(other)+' 或更低，未談成可改找另一家。';
+}
+show('result',hint);
+$('ask').value='您好，'+cases[i][8]+' 請附上含稅、含必要費用的最低總額、未含項目及有效期限。這次僅詢價，尚未同意追加或變更。';
+show('copied','')
+}
+fields.forEach(k=>$(k).oninput=()=>{if(!demo)drafts[i]=fields.map(k=>$(k).value);resetChecks();render()});
+$('scenario').onchange=()=>{i=$('scenario').selectedIndex;load(demo)};
+$('blank').onclick=()=>{if(!demo&&drafts[i]){if(!confirm('清空本情境已輸入的金額？'))return;delete drafts[i]}load(false)};$('demo').onclick=()=>load(true);
+$('copy').onclick=async()=>{
+try{await navigator.clipboard.writeText($('ask').value);show('copied','已複製')}
+catch{$('ask').focus();$('ask').select();show('copied','已選取，請手動複製')}
+};
+load(true)
+})();
+</script></body></html>
